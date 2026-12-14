@@ -51,12 +51,66 @@ const seoData: Record<string, SeoEntry> = {
     robots: 'index, follow'
   },
   '/expertises': {
-    title: 'Expertises',
-    description: 'Nos domaines d\'expertise : transformation digitale, gouvernance institutionnelle, innovation technologique et développement durable en Afrique.',
-    keywords: 'expertise, transformation digitale, gouvernance, innovation, technologie, Afrique, MboMa',
+    title: 'Expertises du cabinet MboMa & Co.',
+    description: 'Découvrez toutes les expertises de MboMa & Co. à Kinshasa et en RDC : transformation numérique, gouvernance de programmes, données, blockchain, ingénierie du développement et structuration d’écosystèmes.',
+    keywords: 'expertises Kinshasa, expertises RDC, cabinet conseil Kinshasa, transformation numérique RDC, gouvernance, pilotage de projets, données, blockchain, MboMa & Co.',
     image: '/og-image.png',
-    imageAlt: 'Page Expertises - MboMa & Co.',
+    imageAlt: 'Expertises de MboMa & Co. à Kinshasa et en RDC',
     type: 'website',
+    robots: 'index, follow'
+  },
+  '/expertises/transformation-numerique': {
+    title: 'Transformation numérique en RDC',
+    description: 'Conseil et transformation numérique en RDC : audit, stratégie, gouvernance des données, interopérabilité, cybersécurité institutionnelle et services publics numériques.',
+    keywords: 'transformation numérique RDC, transformation digitale Kinshasa, audit numérique RDC, gouvernance des données, cybersécurité Kinshasa, MboMa & Co.',
+    image: '/og-image.png',
+    imageAlt: 'Transformation numérique en RDC',
+    type: 'article',
+    robots: 'index, follow'
+  },
+  '/expertises/ecosystemes-innovation': {
+    title: 'Structuration d’écosystèmes d’innovation',
+    description: 'Structuration de hubs technologiques, écosystèmes d’innovation, partenariats stratégiques et incubateurs en RDC et en Afrique centrale.',
+    keywords: 'structuration écosystèmes RDC, hub technologique Kinshasa, innovation Kinshasa, incubateur RDC, partenariat public privé, MboMa & Co.',
+    image: '/og-image.png',
+    imageAlt: 'Structuration d’écosystèmes d’innovation',
+    type: 'article',
+    robots: 'index, follow'
+  },
+  '/expertises/gouvernance-programmes': {
+    title: 'Gouvernance de programmes et pilotage de projets',
+    description: 'Pilotage de projets complexes, gestion de portefeuilles, coordination multi-acteurs et suivi-évaluation d’impact pour institutions publiques et privées en RDC.',
+    keywords: 'gouvernance de programmes RDC, pilotage projets Kinshasa, gestion de portefeuille, suivi évaluation, coordination projets, MboMa & Co.',
+    image: '/og-image.png',
+    imageAlt: 'Gouvernance de programmes en RDC',
+    type: 'article',
+    robots: 'index, follow'
+  },
+  '/expertises/ingenierie-developpement': {
+    title: 'Ingénierie du développement',
+    description: 'Ingénierie du développement, conception de politiques publiques, accompagnement des réformes et transfert technologique en République démocratique du Congo.',
+    keywords: 'ingénierie développement RDC, conseil politiques publiques Kinshasa, accompagnement réforme, transfert technologique RDC, MboMa & Co.',
+    image: '/og-image.png',
+    imageAlt: 'Ingénierie du développement en RDC',
+    type: 'article',
+    robots: 'index, follow'
+  },
+  '/expertises/donnees': {
+    title: 'Traitement et valorisation des données',
+    description: 'Collecte, nettoyage, analyse, visualisation, machine learning, monétisation et valorisation stratégique des données en RDC.',
+    keywords: 'traitement données RDC, analyse données Kinshasa, business intelligence RDC, machine learning Kinshasa, valorisation données, MboMa & Co.',
+    image: '/og-image.png',
+    imageAlt: 'Expertise données en RDC',
+    type: 'article',
+    robots: 'index, follow'
+  },
+  '/expertises/blockchain': {
+    title: 'Tokenisation et blockchain',
+    description: 'Services de tokenisation, smart contracts, numérisation d’actifs et écosystèmes blockchain pour entreprises et institutions en RDC.',
+    keywords: 'blockchain RDC, tokenisation Kinshasa, smart contracts RDC, numérisation actifs, blockchain Afrique centrale, MboMa & Co.',
+    image: '/og-image.png',
+    imageAlt: 'Tokenisation et blockchain en RDC',
+    type: 'article',
     robots: 'index, follow'
   },
   '/architecture': {
@@ -127,6 +181,15 @@ const normalizePath = (pathname: string): string => {
   }
   if (noTrailingSlash === '/moni-offer') {
     return '/moni_offer';
+  }
+  if (noTrailingSlash.startsWith('/domaines/')) {
+    const slug = noTrailingSlash.split('/').pop();
+    const domainAliases: Record<string, string> = {
+      'transformation-numerique': '/expertises/transformation-numerique',
+      'ecosystemes-innovation': '/expertises/ecosystemes-innovation',
+      'pilotage-programmes': '/expertises/gouvernance-programmes',
+    };
+    return domainAliases[slug || ''] || '/expertises';
   }
 
   return noTrailingSlash;

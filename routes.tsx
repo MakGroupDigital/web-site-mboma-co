@@ -31,6 +31,14 @@ export const routes: RouteObject[] = [
     element: <ExpertisesPage />,
   },
   {
+    path: '/expertises/:slug',
+    element: <ExpertisesPage />,
+  },
+  {
+    path: '/domaines/:slug',
+    element: <ExpertisesPage />,
+  },
+  {
     path: '/architecture',
     element: <ArchitecturePage />,
   },
