@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 
@@ -134,9 +135,10 @@ interface ExpertiseCardProps {
   icon: React.ReactNode;
   color: string;
   details: string[];
+  href: string;
 }
 
-const ExpertiseCard: React.FC<ExpertiseCardProps> = ({ title, description, icon, color, details }) => {
+const ExpertiseCard: React.FC<ExpertiseCardProps> = ({ title, description, icon, color, details, href }) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
   const getColorClasses = (colorName: string, type: 'text' | 'bg' | 'border') => {
@@ -195,6 +197,7 @@ const ExpertiseCard: React.FC<ExpertiseCardProps> = ({ title, description, icon,
         <p className="text-institutional-grey/70 font-serif text-sm leading-relaxed mb-6">
           {description}
         </p>
+        <Link to={href} onClick={e => e.stopPropagation()} className="mb-4 inline-block text-sm font-bold text-institutional-green underline underline-offset-4">En savoir plus : {title}</Link>
 
         <motion.div
           initial={{ opacity: 0, height: 0 }}
@@ -235,6 +238,16 @@ interface ExpertiseCardsProps {
     desc: string;
   }>;
 }
+
+const expertiseHrefs: Record<string,string> = {
+  'Transformation Numérique':'transformation-numerique',
+  "Structuration d'Écosystèmes":'ecosystemes-innovation',
+  'Gouvernance de Programmes':'gouvernance-programmes',
+  'Ingénierie de Développement':'ingenierie-developpement',
+  'Traitement des Données':'donnees',
+  'Valorisation de Données':'donnees',
+  'Tokenisation & Blockchain':'blockchain'
+};
 
 const ExpertiseCards: React.FC<ExpertiseCardsProps> = ({ expertises }) => {
   const cardDetails: Record<string, { icon: React.ReactNode; color: string; details: string[] }> = {
@@ -323,6 +336,7 @@ const ExpertiseCards: React.FC<ExpertiseCardsProps> = ({ expertises }) => {
           <ExpertiseCard
             key={i}
             title={expertise.title}
+              href={expertiseHrefs[expertise.title] ? "/expertises/" + expertiseHrefs[expertise.title] : "/expertises"}
             description={expertise.desc}
             icon={details.icon}
             color={details.color}

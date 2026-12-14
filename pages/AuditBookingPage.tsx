@@ -97,7 +97,7 @@ const AuditBookingPage: React.FC = () => {
   };
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+    <motion.div initial={false} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <section className="py-24 lg:py-40 bg-white">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="text-center mb-16">
@@ -114,7 +114,7 @@ const AuditBookingPage: React.FC = () => {
             {AUDIT_CAMPAIGN.audits.map((audit, i) => (
               <motion.div
                 key={audit.id}
-                initial={{ opacity: 0, y: 30 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
@@ -168,7 +168,7 @@ const AuditBookingPage: React.FC = () => {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="bg-institutional-grey p-12 lg:p-16 text-white"

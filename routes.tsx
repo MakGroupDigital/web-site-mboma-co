@@ -12,8 +12,19 @@ import AuditBookingPage from './pages/AuditBookingPage';
 import MasterclassPage from './pages/MasterclassPage';
 import VerificationPage from './pages/VerificationPage';
 import MoniOfferPage from './pages/MoniOfferPage';
+import PartnerProgramPage from './pages/PartnerProgramPage';
+import ITAuditPage from './pages/ITAuditPage';
+import AnnualReportPage from './pages/AnnualReportPage';
+import { isKnownExpertise } from './site-paths.mjs';
+import { useParams } from 'react-router-dom';
+
+const ExpertiseRoute = () => { const { slug } = useParams(); return isKnownExpertise(slug) ? <ExpertisesPage /> : <NotFound />; };
+const NotFound = () => <section className="container mx-auto px-6 py-40"><h1 className="text-4xl font-bold mb-6">Page introuvable</h1><a className="text-institutional-green underline" href="/">Revenir à l’accueil</a></section>;
 
 export const routes: RouteObject[] = [
+  { path: '/technology-partnership-program', element: <PartnerProgramPage /> },
+  { path: '/audit-informatique-kinshasa', element: <ITAuditPage /> },
+  { path: '/rapports/rapport-annuel-2025', element: <AnnualReportPage /> },
   {
     path: '/',
     element: <HeroSection />,
@@ -32,11 +43,11 @@ export const routes: RouteObject[] = [
   },
   {
     path: '/expertises/:slug',
-    element: <ExpertisesPage />,
+    element: <ExpertiseRoute />,
   },
   {
     path: '/domaines/:slug',
-    element: <ExpertisesPage />,
+    element: <ExpertiseRoute />,
   },
   {
     path: '/architecture',

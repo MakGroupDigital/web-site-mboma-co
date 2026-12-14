@@ -1,13 +1,12 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { VALUES, EXPERTISES, IMPACT_METRICS, SECTORS, STRATEGIC_PARTNERSHIPS, FLAGSHIP_PROJECTS, GOVERNANCE_PRINCIPLES, INNOVATION_LABS, CONTINENTAL_PRESENCE, THOUGHT_LEADERSHIP, BRAND_SLOGAN, VISION_STATEMENT, CORE_VALUES_BRIEF, INTERVENTION_DOMAINS, ANNUAL_REPORTS, AUDIT_CAMPAIGN } from '../constants';
 import DataProcessingTerminal from '../components/DataProcessingTerminal';
 import ExpertiseCards from '../components/ExpertiseCards';
 import { BannerVideo, ProfileVideoModal, ProfileVideoPlayer, useIsMobileViewport } from '../components/ProfileVideo';
 
 const HeroSection: React.FC = () => {
-  const navigate = useNavigate();
   const [filmOpen, setFilmOpen] = useState(false);
   const [bannerMuted, setBannerMuted] = useState(true);
   const isMobile = useIsMobileViewport();
@@ -38,7 +37,7 @@ const HeroSection: React.FC = () => {
   };
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+    <motion.div initial={false} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       {/* Banner: the institutional film, below the fixed header */}
       <section className="relative pt-[96px] bg-[#0A1A10]">
         <div className={`relative w-full overflow-hidden max-h-[calc(100svh-96px)] ${isMobile ? 'aspect-[9/16]' : 'aspect-video'}`}>
@@ -73,20 +72,20 @@ const HeroSection: React.FC = () => {
           </div>
         </div>
         <div className="container mx-auto px-6 lg:px-12 relative z-10 text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="inline-block mb-8 py-2 px-4 border-l border-institutional-orange bg-institutional-orange/5">
+          <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="inline-block mb-8 py-2 px-4 border-l border-institutional-orange bg-institutional-orange/5">
              <span className="text-xs uppercase tracking-[0.3em] font-bold text-institutional-orange">Institution Panafricaine</span>
           </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.1 }} className="font-sans font-light text-5xl md:text-7xl lg:text-8xl text-institutional-grey mb-8 tracking-tight leading-[1.1]">
-            La puissance par <br /> <span className="font-bold text-institutional-green italic">la retenue</span>.
+          <motion.h1 initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.1 }} className="font-sans font-light text-4xl md:text-6xl lg:text-7xl text-institutional-grey mb-8 tracking-tight leading-[1.1]">
+            Conseil en transformation numérique et gouvernance à Kinshasa
           </motion.h1>
-          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.3 }} className="font-serif text-lg md:text-xl text-institutional-grey/70 max-w-2xl mx-auto mb-12 leading-relaxed">
-            MboMa & Co. est une structure de pilotage et de gouvernance de projets complexes opérant à l'interface des nations et du futur.
+          <motion.p initial={false} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.3 }} className="font-serif text-lg md:text-xl text-institutional-grey/70 max-w-2xl mx-auto mb-12 leading-relaxed">
+            MboMa & Co. accompagne les entreprises et les institutions de Kinshasa et de la RDC en stratégie numérique, audit informatique, valorisation des données et pilotage de projets.
           </motion.p>
-          <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.4 }} className="flex flex-col sm:flex-row items-center justify-center gap-6">
-            <button onClick={() => navigate('/institution')} className="bg-institutional-green text-white px-10 py-5 font-sans uppercase tracking-[0.2em] text-xs font-bold hover:bg-institutional-green/90 transition-all shadow-xl shadow-institutional-green/20 w-full sm:w-auto overflow-hidden relative group">
+          <motion.div initial={false} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.4 }} className="flex flex-col sm:flex-row items-center justify-center gap-6">
+            <Link to="/institution" className="bg-institutional-green text-white px-10 py-5 font-sans uppercase tracking-[0.2em] text-xs font-bold hover:bg-institutional-green/90 transition-all shadow-xl shadow-institutional-green/20 w-full sm:w-auto overflow-hidden relative group">
               <span className="relative z-10">Entrer dans l'Institution</span>
               <motion.div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-            </button>
+            </Link>
           </motion.div>
         </div>
       </section>
@@ -97,7 +96,7 @@ const HeroSection: React.FC = () => {
         <div className="container mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
             {IMPACT_METRICS.map((metric, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="text-center">
+              <motion.div key={i} initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="text-center">
                 <span className="block text-4xl lg:text-5xl font-sans font-bold text-institutional-lightGreen mb-2">{metric.value}</span>
                 <span className="block text-[10px] uppercase tracking-[0.4em] font-medium text-white/40">{metric.label}</span>
               </motion.div>
@@ -112,7 +111,7 @@ const HeroSection: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
             <div>
               <motion.h2 
-                initial={{ opacity: 0, y: 20 }} 
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }} 
                 viewport={{ once: true }}
                 className="text-xs uppercase tracking-[0.3em] font-bold text-institutional-green mb-8"
@@ -120,7 +119,7 @@ const HeroSection: React.FC = () => {
                 {VISION_STATEMENT.title}
               </motion.h2>
               <motion.p 
-                initial={{ opacity: 0, y: 30 }} 
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }} 
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
@@ -129,7 +128,7 @@ const HeroSection: React.FC = () => {
                 {VISION_STATEMENT.description}
               </motion.p>
               <motion.div 
-                initial={{ opacity: 0, y: 20 }} 
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }} 
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
@@ -144,7 +143,7 @@ const HeroSection: React.FC = () => {
                 {CORE_VALUES_BRIEF.map((value, i) => (
                   <motion.div 
                     key={i}
-                    initial={{ opacity: 0, x: -20 }} 
+                    initial={false}
                     whileInView={{ opacity: 1, x: 0 }} 
                     viewport={{ once: true }}
                     transition={{ delay: 0.3 + i * 0.1 }}
@@ -164,7 +163,7 @@ const HeroSection: React.FC = () => {
 
             <div>
               <motion.h3 
-                initial={{ opacity: 0, y: 20 }} 
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }} 
                 viewport={{ once: true }}
                 className="text-xs uppercase tracking-[0.3em] font-bold text-institutional-orange mb-8"
@@ -175,7 +174,7 @@ const HeroSection: React.FC = () => {
                 {INTERVENTION_DOMAINS.map((domain, i) => (
                   <motion.div 
                     key={i}
-                    initial={{ opacity: 0, y: 30 }} 
+                    initial={false}
                     whileInView={{ opacity: 1, y: 0 }} 
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.15 }}
@@ -209,7 +208,7 @@ const HeroSection: React.FC = () => {
         <div className="container mx-auto px-6 lg:px-12 relative z-10">
           <div className="text-center">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="inline-flex items-center gap-2 bg-white/20 px-4 py-2 rounded-full mb-6"
@@ -219,7 +218,7 @@ const HeroSection: React.FC = () => {
             </motion.div>
             
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
@@ -229,7 +228,7 @@ const HeroSection: React.FC = () => {
             </motion.h2>
             
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
@@ -239,16 +238,15 @@ const HeroSection: React.FC = () => {
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
               className="flex flex-col sm:flex-row items-center justify-center gap-4"
             >
               {AUDIT_CAMPAIGN.audits.map((audit, i) => (
-                <button
+                <Link to="/audit-informatique-kinshasa"
                   key={audit.id}
-                  onClick={() => navigate('/audit-booking')}
                   className="bg-white text-institutional-green px-6 py-3 font-sans text-sm font-bold uppercase tracking-widest hover:bg-institutional-orange hover:text-white transition-all shadow-lg hover:shadow-xl transform hover:scale-105 group"
                 >
                   <span className="flex items-center gap-2">
@@ -257,12 +255,12 @@ const HeroSection: React.FC = () => {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
                     </svg>
                   </span>
-                </button>
+                </Link>
               ))}
             </motion.div>
 
             <motion.p
-              initial={{ opacity: 0 }}
+              initial={false}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.4 }}
@@ -278,11 +276,11 @@ const HeroSection: React.FC = () => {
       <section className="py-24 lg:py-40 bg-white overflow-hidden">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="max-w-4xl">
-            <motion.h2 initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-xs uppercase tracking-[0.3em] font-bold text-institutional-orange mb-8">Notre Manifeste</motion.h2>
-            <motion.p initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="font-serif text-3xl lg:text-5xl text-institutional-grey leading-tight italic mb-12">
+            <motion.h2 initial={false} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="text-xs uppercase tracking-[0.3em] font-bold text-institutional-orange mb-8">Notre Manifeste</motion.h2>
+            <motion.p initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="font-serif text-3xl lg:text-5xl text-institutional-grey leading-tight italic mb-12">
               « Nous croyons en une Afrique qui conçoit ses propres solutions, qui protège ses écosystèmes et qui déploie son excellence sans jamais sacrifier son intégrité. »
             </motion.p>
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }} className="mt-16 pt-8 border-t border-institutional-grey/10">
+            <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }} className="mt-16 pt-8 border-t border-institutional-grey/10">
               <p className="font-sans text-xl text-institutional-green font-medium italic">
                 « {BRAND_SLOGAN} »
               </p>
@@ -305,7 +303,7 @@ const HeroSection: React.FC = () => {
         <div className="container mx-auto px-6 lg:px-12 relative z-10">
           <div className="text-center mb-20">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="inline-flex items-center gap-2 bg-institutional-orange/20 px-4 py-2 rounded-full mb-6"
@@ -315,7 +313,7 @@ const HeroSection: React.FC = () => {
             </motion.div>
             
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
@@ -325,7 +323,7 @@ const HeroSection: React.FC = () => {
             </motion.h2>
             
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
@@ -336,7 +334,7 @@ const HeroSection: React.FC = () => {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
@@ -346,7 +344,7 @@ const HeroSection: React.FC = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.5 }}
@@ -373,7 +371,7 @@ const HeroSection: React.FC = () => {
         <div className="container mx-auto px-6 lg:px-12">
           <div className="text-center mb-20">
             <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="text-xs uppercase tracking-[0.3em] font-bold text-institutional-green mb-6"
@@ -381,7 +379,7 @@ const HeroSection: React.FC = () => {
               Nos Expertises
             </motion.h2>
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
@@ -392,7 +390,7 @@ const HeroSection: React.FC = () => {
           </div>
 
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={false}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
@@ -406,17 +404,17 @@ const HeroSection: React.FC = () => {
       <section id="film" className="py-24 lg:py-32 bg-institutional-grey text-white">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="max-w-3xl mb-12 lg:mb-16">
-            <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-xs uppercase tracking-[0.3em] font-bold text-institutional-lightGreen mb-6">
+            <motion.h2 initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-xs uppercase tracking-[0.3em] font-bold text-institutional-lightGreen mb-6">
               Film Institutionnel
             </motion.h2>
-            <motion.h3 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="font-sans text-3xl lg:text-5xl leading-tight mb-6">
+            <motion.h3 initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="font-sans text-3xl lg:text-5xl leading-tight mb-6">
               MboMa & Co. en <span className="text-institutional-lightGreen italic">1 min 50</span>.
             </motion.h3>
-            <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="font-serif text-lg text-white/60 leading-relaxed">
+            <motion.p initial={false} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="font-serif text-lg text-white/60 leading-relaxed">
               Notre vision, nos expertises, notre méthode et notre impact : découvrez comment nous structurons l'Afrique de demain.
             </motion.p>
           </div>
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
+          <motion.div initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
             <ProfileVideoPlayer className="border border-white/10" />
           </motion.div>
         </div>
@@ -427,7 +425,7 @@ const HeroSection: React.FC = () => {
         <div className="container mx-auto px-6 lg:px-12">
           <div className="text-center">
             <motion.h2 
-              initial={{ opacity: 0, y: 20 }} 
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }} 
               viewport={{ once: true }}
               className="font-sans text-3xl lg:text-4xl text-institutional-grey mb-8"
@@ -435,7 +433,7 @@ const HeroSection: React.FC = () => {
               Lire notre dernier rapport de l'année <span className="text-institutional-green font-bold">2025</span>
             </motion.h2>
             <motion.p 
-              initial={{ opacity: 0, y: 20 }} 
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }} 
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
@@ -443,12 +441,7 @@ const HeroSection: React.FC = () => {
             >
               Découvrez nos réalisations majeures, nos projets structurants et notre vision pour l'émergence d'une Afrique technologiquement souveraine.
             </motion.p>
-            <motion.button 
-              initial={{ opacity: 0, scale: 0.9 }} 
-              whileInView={{ opacity: 1, scale: 1 }} 
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              onClick={() => navigate('/rapports')}
+            <Link to="/rapports/rapport-annuel-2025"
               className="bg-institutional-green text-white px-12 py-4 font-sans uppercase tracking-[0.2em] text-sm font-bold hover:bg-institutional-green/90 transition-all shadow-xl shadow-institutional-green/20 group"
             >
               <span className="flex items-center gap-3">
@@ -457,7 +450,7 @@ const HeroSection: React.FC = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </span>
-            </motion.button>
+            </Link>
           </div>
         </div>
       </section>

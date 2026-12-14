@@ -11,6 +11,7 @@ export default defineConfig(({ mode }) => {
         middlewareMode: false,
       },
       plugins: [react()],
+      ssr: { noExternal: ['react-helmet-async'] },
       define: {
         'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
         'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)

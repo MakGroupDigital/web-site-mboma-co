@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react';
-import { useRoutes, useLocation } from 'react-router-dom';
+import { Link, useRoutes, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import SEOHead from './components/SEOHead';
 import { routes } from './routes';
+import { publicPaths, canonicalPathFor } from './site-paths.mjs';
 
 // SEO Data for each page
 type SeoEntry = {
@@ -19,8 +20,8 @@ type SeoEntry = {
 };
 
 const defaultSeo: SeoEntry = {
-  title: 'Institution Panafricaine de Pilotage et Gouvernance',
-  description: 'MboMa & Co. est une structure de pilotage et de gouvernance de projets complexes operant a l interface des nations et du futur. Nous ne faisons pas du bruit. Nous laissons une trace.',
+  title: 'Conseil en transformation numérique et gouvernance à Kinshasa',
+  description: 'À Kinshasa et en RDC, MboMa & Co. accompagne entreprises et institutions en transformation numérique, audit informatique, gouvernance et valorisation des données.',
   keywords: 'MboMa, Afrique, gouvernance, innovation, developpement, souverainete, technologie, panafricain, consulting',
   image: '/logo-og.png',
   imageAlt: 'MboMa & Co. - Institution Panafricaine',
@@ -158,6 +159,18 @@ const seoData: Record<string, SeoEntry> = {
     type: 'article',
     robots: 'index, follow'
   },
+  '/audit-informatique-kinshasa': {
+    ...defaultSeo, title: 'Audit informatique à Kinshasa',
+    description: 'Évaluez la sécurité, le cloud et la protection des données de votre organisation. Découvrez les livrables d’un audit informatique à Kinshasa et demandez un rendez-vous.'
+  },
+  '/technology-partnership-program': {
+    ...defaultSeo, title: 'Programme partenaires',
+    description: 'Découvrez comment recommander les solutions de MboMa & Co. ou proposer une collaboration technologique en tant qu’entreprise.'
+  },
+  '/rapports/rapport-annuel-2025': {
+    ...defaultSeo, title: 'Rapport annuel 2025', type: 'article',
+    description: 'Consultez la synthèse, les indicateurs et le PDF du rapport annuel 2025 de MboMa & Co. : innovation, gouvernance et souveraineté.'
+  },
   '/verification': {
     title: 'Vérification d\'Inscription',
     description: 'Vérifiez votre inscription à la masterclass MboMa & Co. avec votre numéro de référence.',
@@ -182,15 +195,8 @@ const normalizePath = (pathname: string): string => {
   if (noTrailingSlash === '/moni-offer') {
     return '/moni_offer';
   }
-  if (noTrailingSlash.startsWith('/domaines/')) {
-    const slug = noTrailingSlash.split('/').pop();
-    const domainAliases: Record<string, string> = {
-      'transformation-numerique': '/expertises/transformation-numerique',
-      'ecosystemes-innovation': '/expertises/ecosystemes-innovation',
-      'pilotage-programmes': '/expertises/gouvernance-programmes',
-    };
-    return domainAliases[slug || ''] || '/expertises';
-  }
+  const alias = canonicalPathFor(noTrailingSlash);
+  if (alias !== noTrailingSlash) return alias;
 
   return noTrailingSlash;
 };
@@ -211,10 +217,11 @@ const DynamicSEO = () => {
   const location = useLocation();
   const normalizedPath = normalizePath(location.pathname);
   const currentSEO = seoData[normalizedPath] || defaultSeo;
-  const fullTitle = normalizedPath === '/' 
-    ? `MboMa & Co. | ${currentSEO.title}` 
-    : `${currentSEO.title} | MboMa & Co.`;
-  const canonicalPath = normalizedPath === '/verification' ? location.pathname : normalizedPath;
+  const indexable = publicPaths.includes(normalizedPath);
+  const fullTitle = indexable || normalizedPath === '/verification'
+    ? `${currentSEO.title} | MboMa & Co.`
+    : 'Page introuvable | MboMa & Co.';
+  const canonicalPath = normalizedPath;
   const currentUrl = `https://www.mboma.org${location.pathname}`;
   const canonicalUrl = `https://www.mboma.org${canonicalPath}`;
   const imageUrl = currentSEO.image.startsWith('http') ? currentSEO.image : `https://www.mboma.org${currentSEO.image}`;
@@ -225,7 +232,7 @@ const DynamicSEO = () => {
       <meta name="title" content={fullTitle} />
       <meta name="description" content={currentSEO.description} />
       <meta name="keywords" content={currentSEO.keywords} />
-      <meta name="robots" content={currentSEO.robots || 'index, follow'} />
+      <meta name="robots" content={indexable ? 'index, follow' : 'noindex, follow'} />
       
       {/* Open Graph */}
       <meta property="og:type" content={currentSEO.type || 'website'} />
@@ -248,7 +255,7 @@ const DynamicSEO = () => {
       <meta name="twitter:image:alt" content={currentSEO.imageAlt} />
       
       {/* Canonical */}
-      <link rel="canonical" href={canonicalUrl} />
+      {indexable && <link rel="canonical" href={canonicalUrl} />}
     </Helmet>
   );
 };
@@ -264,12 +271,16 @@ const App: React.FC = () => {
       <ScrollToTop />
       <Header />
       <main className="relative pt-0">
-        <AnimatePresence mode="wait">
-          {element}
+        <AnimatePresence mode="wait" initial={false}>
+          {element || <section className="container mx-auto px-6 py-40">
+            <h1 className="text-4xl font-bold mb-6">Page introuvable</h1>
+            <p className="mb-6">Cette adresse ne correspond pas à une page de MboMa &amp; Co.</p>
+            <Link className="text-institutional-green font-bold underline" to="/">Revenir à l’accueil</Link>
+          </section>}
         </AnimatePresence>
 
-        {location.pathname !== '/' && (
-          <motion.section initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} className="py-24 lg:py-40 bg-white border-t border-gray-100">
+        {location.pathname !== '/' && element && (
+          <motion.section initial={false} whileInView={{ opacity: 1 }} className="py-24 lg:py-40 bg-white border-t border-gray-100">
             <div className="container mx-auto px-6 lg:px-12">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
                 <div>
@@ -284,7 +295,8 @@ const App: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="text-institutional-green uppercase text-[10px] font-bold tracking-[0.3em] mb-4">Kinshasa</h4>
-                    <p className="text-sm text-institutional-grey/50 font-serif italic">Pôle d'innovation opérationnelle et technologique.</p>
+                    <p className="text-sm text-institutional-grey/50 font-serif italic">16 Avenue Adama, Kinshasa, République démocratique du Congo.</p>
+                    <a className="text-sm font-bold text-institutional-green hover:underline" href="tel:+243978324865">+243 978 324 865</a>
                   </div>
                   <div>
                     <h4 className="text-institutional-green uppercase text-[10px] font-bold tracking-[0.3em] mb-4">Paris</h4>

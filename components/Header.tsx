@@ -1,11 +1,10 @@
 
 import React, { useState, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from './Logo';
 
 const Header: React.FC = () => {
-  const navigate = useNavigate();
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -34,15 +33,11 @@ const Header: React.FC = () => {
     { label: 'Expertises', path: '/expertises' },
     { label: 'Architecture', path: '/architecture' },
     { label: 'Rapports', path: '/rapports' },
+    { label: 'Partenaires', path: '/technology-partnership-program' },
   ];
 
   // Over the homepage video banner the bar is transparent, so it switches to light text.
   const overBanner = !scrolled && location.pathname === '/';
-
-  const handleNavigation = (path: string) => {
-    navigate(path);
-    setMobileMenuOpen(false);
-  };
 
   return (
     <>
@@ -52,18 +47,15 @@ const Header: React.FC = () => {
         }`}
       >
         <div className="container mx-auto px-6 lg:px-12 flex justify-between items-center">
-          <button 
-            onClick={() => navigate('/')}
+          <Link to="/"
             className="hover:opacity-90 transition-opacity"
           >
             <Logo variant={overBanner ? 'white' : 'color'} size="sm" />
-          </button>
+          </Link>
 
-          <nav className="hidden lg:flex items-center gap-10">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-8">
             {navItems.map((item) => (
-              <button
-                key={item.path}
-                onClick={() => handleNavigation(item.path)}
+              <Link to={item.path} aria-current={location.pathname === item.path ? "page" : undefined} key={item.path}
                 className={`relative font-sans text-xs uppercase tracking-[0.15em] font-bold transition-colors group py-2 ${
                   location.pathname === item.path ? 'text-institutional-green' : overBanner ? 'text-white/90 hover:text-white' : 'text-institutional-grey hover:text-institutional-green'
                 }`}
@@ -76,7 +68,7 @@ const Header: React.FC = () => {
                   whileHover={{ width: '100%' }}
                   transition={{ duration: 0.3 }}
                 />
-              </button>
+              </Link>
             ))}
           </nav>
 
@@ -88,19 +80,17 @@ const Header: React.FC = () => {
               Nous Contacter
             </a>
             
-            <button
-              onClick={() => handleNavigation('/audit-booking')}
+            <Link to="/audit-informatique-kinshasa" onClick={() => setMobileMenuOpen(false)}
               className="hidden lg:block bg-institutional-orange text-white px-6 py-2 text-xs uppercase tracking-widest font-bold hover:bg-institutional-orange/90 transition-all transform hover:scale-105 active:scale-95"
             >
               Audit Gratuit
-            </button>
+            </Link>
 
-            <button
-              onClick={() => handleNavigation('/masterclass')}
+            <Link to="/masterclass" onClick={() => setMobileMenuOpen(false)}
               className="hidden lg:block bg-institutional-green text-white px-6 py-2 text-xs uppercase tracking-widest font-bold hover:bg-institutional-green/90 transition-all transform hover:scale-105 active:scale-95"
             >
               Masterclass
-            </button>
+            </Link>
             
             <button 
               onClick={(e) => {
@@ -153,19 +143,14 @@ const Header: React.FC = () => {
           >
             <div className="p-8 pt-24">
               <nav className="space-y-6">
-                {navItems.map((item, i) => (
-                  <motion.button
-                    key={item.path}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.1 }}
-                    onClick={() => handleNavigation(item.path)}
+                {navItems.map((item) => (
+                  <Link to={item.path} onClick={() => setMobileMenuOpen(false)} key={item.path}
                     className={`block w-full text-left font-sans text-lg font-bold transition-colors py-3 border-b border-gray-100 ${
                       location.pathname === item.path ? 'text-institutional-green' : overBanner ? 'text-white/90 hover:text-white' : 'text-institutional-grey hover:text-institutional-green'
                     }`}
                   >
                     {item.label}
-                  </motion.button>
+                  </Link>
                 ))}
               </nav>
               
@@ -182,19 +167,17 @@ const Header: React.FC = () => {
                   Nous Contacter
                 </a>
                 
-                <button
-                  onClick={() => handleNavigation('/audit-booking')}
+                <Link to="/audit-informatique-kinshasa" onClick={() => setMobileMenuOpen(false)}
                   className="block w-full text-center bg-institutional-orange text-white px-6 py-3 text-sm uppercase tracking-widest font-bold hover:bg-institutional-orange/90 transition-all"
                 >
                   Audit Gratuit
-                </button>
+                </Link>
 
-                <button
-                  onClick={() => handleNavigation('/masterclass')}
+                <Link to="/masterclass" onClick={() => setMobileMenuOpen(false)}
                   className="block w-full text-center bg-institutional-green text-white px-6 py-3 text-sm uppercase tracking-widest font-bold hover:bg-institutional-green/90 transition-all"
                 >
                   Masterclass
-                </button>
+                </Link>
               </motion.div>
             </div>
           </motion.div>
