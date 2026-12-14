@@ -10,12 +10,11 @@ export const PROFILE_VIDEO = {
 const MOBILE_QUERY = '(max-width: 767px)';
 
 export const useIsMobileViewport = () => {
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia(MOBILE_QUERY).matches
-  );
+  const [isMobile, setIsMobile] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia(MOBILE_QUERY);
     const onChange = () => setIsMobile(mq.matches);
+    onChange();
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
@@ -38,7 +37,8 @@ const useProfileSource = () => {
 /** Muted looping film used as the homepage banner background. */
 export const BannerVideo: React.FC<{ videoRef?: React.Ref<HTMLVideoElement>; onEnded?: () => void }> = ({ videoRef, onEnded }) => {
   const { src, poster } = useProfileSource();
-  const [still] = useState(prefersStillBanner);
+  const [still, setStill] = useState(false);
+  useEffect(() => setStill(prefersStillBanner()), []);
 
   if (still) {
     return <img src={poster} alt="Film institutionnel MboMa & Co." className="absolute inset-0 w-full h-full object-cover" />;

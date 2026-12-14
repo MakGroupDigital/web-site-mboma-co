@@ -8,32 +8,105 @@
     ],
     "rewrites": [
       {
-        "source": "/sitemap.xml",
-        "destination": "/sitemap.xml"
-      },
-      {
-        "source": "/robots.txt",
-        "destination": "/robots.txt"
-      },
-      {
-        "source": "**",
-        "destination": "/index.html"
+        "source": "/verify/**",
+        "destination": "/verification.html"
       }
     ],
     "headers": [
       {
         "source": "/sitemap.xml",
         "headers": [
-          { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-          { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
+          {
+            "key": "Content-Type",
+            "value": "application/xml; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600, must-revalidate"
+          }
         ]
       },
       {
         "source": "/robots.txt",
         "headers": [
-          { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-          { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600, must-revalidate"
+          }
         ]
+      }
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "redirects": [
+      {
+        "source": "/moni-offer",
+        "destination": "/moni_offer",
+        "type": 301
+      },
+      {
+        "source": "/domaines/transformation-numerique",
+        "destination": "/expertises/transformation-numerique",
+        "type": 301
+      },
+      {
+        "source": "/domaines/ecosystemes-innovation",
+        "destination": "/expertises/ecosystemes-innovation",
+        "type": 301
+      },
+      {
+        "source": "/domaines/gouvernance-programmes",
+        "destination": "/expertises/gouvernance-programmes",
+        "type": 301
+      },
+      {
+        "source": "/domaines/ingenierie-developpement",
+        "destination": "/expertises/ingenierie-developpement",
+        "type": 301
+      },
+      {
+        "source": "/domaines/donnees",
+        "destination": "/expertises/donnees",
+        "type": 301
+      },
+      {
+        "source": "/domaines/blockchain",
+        "destination": "/expertises/blockchain",
+        "type": 301
+      },
+      {
+        "source": "/domaines/pilotage-programmes",
+        "destination": "/expertises/gouvernance-programmes",
+        "type": 301
+      },
+      {
+        "source": "/domaines/traitement-donnees",
+        "destination": "/expertises/donnees",
+        "type": 301
+      },
+      {
+        "source": "/domaines/valorisation-donnees",
+        "destination": "/expertises/donnees",
+        "type": 301
+      },
+      {
+        "source": "/expertises/pilotage-programmes",
+        "destination": "/expertises/gouvernance-programmes",
+        "type": 301
+      },
+      {
+        "source": "/expertises/traitement-donnees",
+        "destination": "/expertises/donnees",
+        "type": 301
+      },
+      {
+        "source": "/expertises/valorisation-donnees",
+        "destination": "/expertises/donnees",
+        "type": 301
       }
     ]
   },

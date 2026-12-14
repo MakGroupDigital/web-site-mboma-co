@@ -122,7 +122,7 @@ const MoniOfferPage: React.FC = () => {
   }, [videoOpen]);
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+    <motion.div initial={false} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <section className="relative pt-32 pb-24 bg-institutional-grey text-white overflow-hidden">
         <div className="absolute inset-0 opacity-10 pointer-events-none">
           <div className="grid grid-cols-12 h-full w-full">
@@ -134,7 +134,7 @@ const MoniOfferPage: React.FC = () => {
 
         <div className="container mx-auto px-6 lg:px-12 relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="inline-flex items-center gap-2 py-2 px-4 border-l border-institutional-orange bg-institutional-orange/15 mb-8"
@@ -143,7 +143,7 @@ const MoniOfferPage: React.FC = () => {
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
             className="font-sans font-light text-5xl md:text-7xl tracking-tight leading-[1.1] mb-8"
@@ -153,7 +153,7 @@ const MoniOfferPage: React.FC = () => {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.25 }}
             className="font-serif text-lg md:text-xl text-white/80 max-w-3xl leading-relaxed"
@@ -162,7 +162,7 @@ const MoniOfferPage: React.FC = () => {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
             className="mt-10 flex flex-wrap gap-3"
@@ -188,7 +188,7 @@ const MoniOfferPage: React.FC = () => {
               {showcaseImages.map((image, index) => (
                 <motion.article
                   key={image.src}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.08 }}
@@ -224,7 +224,7 @@ const MoniOfferPage: React.FC = () => {
 
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               className="bg-gray-50 border border-gray-100 p-8"
@@ -239,7 +239,7 @@ const MoniOfferPage: React.FC = () => {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
@@ -264,7 +264,7 @@ const MoniOfferPage: React.FC = () => {
       <section className="py-20 lg:py-28 bg-gray-50">
         <div className="container mx-auto px-6 lg:px-12">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-12"
@@ -282,7 +282,7 @@ const MoniOfferPage: React.FC = () => {
             {productHighlights.map((feature, index) => (
               <motion.article
                 key={feature.title}
-                initial={{ opacity: 0, y: 22 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.06 }}
@@ -302,7 +302,7 @@ const MoniOfferPage: React.FC = () => {
       <section className="py-16 bg-gradient-to-r from-institutional-green to-institutional-lightGreen text-white">
         <div className="container mx-auto px-6 lg:px-12">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center max-w-4xl mx-auto"

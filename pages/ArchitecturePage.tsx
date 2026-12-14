@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import Logo from '../components/Logo';
 
 const ArchitecturePage: React.FC = () => (
-  <motion.div initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -50 }}>
+  <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -50 }}>
     <section className="py-24 lg:py-40 bg-white">
       <div className="container mx-auto px-6 lg:px-12">
         <div className="max-w-3xl mb-20">

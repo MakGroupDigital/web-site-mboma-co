@@ -1,24 +1,26 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { annualReport2025 } from './AnnualReportPage';
 import { ANNUAL_REPORTS } from '../constants';
 import { openPdfWithFallback, downloadPdf } from '../services/pdfService';
 
 const RapportsPage: React.FC = () => (
-  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+  <motion.div initial={false} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
     <section className="py-24 lg:py-40 bg-white">
       <div className="container mx-auto px-6 lg:px-12">
         <div className="text-center mb-20">
-          <h2 className="text-xs uppercase tracking-[0.3em] font-bold text-institutional-green mb-6">Publications Institutionnelles</h2>
-          <h3 className="font-sans text-4xl lg:text-5xl text-institutional-grey leading-tight max-w-4xl mx-auto">
+          <p className="text-xs uppercase tracking-[0.3em] font-bold text-institutional-green mb-6">Publications institutionnelles</p>
+          <h1 className="font-sans text-4xl lg:text-5xl text-institutional-grey leading-tight max-w-4xl mx-auto">
             Nos rapports annuels : <span className="text-institutional-green italic">transparence</span> et impact
-          </h3>
+          </h1>
         </div>
 
         <div className="space-y-16">
           {ANNUAL_REPORTS.map((report, i) => (
             <motion.div 
               key={i}
-              initial={{ opacity: 0, y: 30 }} 
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }} 
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
@@ -31,17 +33,22 @@ const RapportsPage: React.FC = () => (
                       Rapport Annuel • {report.year}
                     </span>
                     <h4 className="font-sans text-3xl font-bold text-institutional-grey mb-4">
-                      {report.subtitle}
+                      {report.year === '2025' ? annualReport2025.title : report.subtitle}
                     </h4>
                     <p className="text-institutional-grey/70 font-serif text-lg leading-relaxed mb-8">
-                      {report.description}
+                      {report.year === '2025' ? annualReport2025.summary : report.description}
                     </p>
+                    {report.year === '2025' && (
+                      <Link to={annualReport2025.path} className="font-bold text-institutional-green underline underline-offset-4">
+                        Lire la synthèse et consulter les sources du rapport 2025
+                      </Link>
+                    )}
                   </div>
 
                   <div className="mb-12">
                     <h5 className="text-xs uppercase tracking-widest font-bold text-institutional-grey mb-6">Points Saillants</h5>
                     <ul className="space-y-3">
-                      {report.highlights.map((highlight, j) => (
+                      {(report.year === '2025' ? annualReport2025.indicators.map(({ label, value }) => label + ' : ' + value) : report.highlights).map((highlight, j) => (
                         <li key={j} className="flex items-center gap-3 text-sm text-institutional-grey/80">
                           <span className="w-2 h-2 bg-institutional-green rounded-full flex-shrink-0"></span>
                           {highlight}
@@ -52,7 +59,7 @@ const RapportsPage: React.FC = () => (
 
                   <div className="flex items-center gap-8 mb-12 pb-8 border-b border-gray-200">
                     <div>
-                      <span className="block text-2xl font-bold text-institutional-orange">{report.pages}</span>
+                      <span className="block text-2xl font-bold text-institutional-orange">{report.year === '2025' ? annualReport2025.pages : report.pages}</span>
                       <span className="text-xs uppercase tracking-widest text-institutional-grey/40">Pages</span>
                     </div>
                     <div>
@@ -135,11 +142,11 @@ const RapportsPage: React.FC = () => (
                           if (navigator.share) {
                             navigator.share({
                               title: report.title,
-                              text: report.description,
-                              url: window.location.href
+                              text: report.year === '2025' ? annualReport2025.summary : report.description,
+                              url: report.year === '2025' ? new URL(annualReport2025.path, window.location.origin).href : window.location.href
                             });
                           } else {
-                            navigator.clipboard.writeText(window.location.href);
+                            navigator.clipboard.writeText(report.year === '2025' ? new URL(annualReport2025.path, window.location.origin).href : window.location.href);
                             alert('Lien copié dans le presse-papiers');
                           }
                         }}
@@ -153,7 +160,7 @@ const RapportsPage: React.FC = () => (
                       <button 
                         onClick={() => {
                           const emailSubject = encodeURIComponent(`Rapport MboMa & Co. ${report.year}`);
-                          const emailBody = encodeURIComponent(`Découvrez le rapport annuel ${report.year} de MboMa & Co. : ${report.subtitle}\n\n${window.location.href}`);
+                          const emailBody = encodeURIComponent(`Découvrez le rapport annuel ${report.year} de MboMa & Co. : ${report.year === '2025' ? annualReport2025.title : report.subtitle}\n\n${report.year === '2025' ? new URL(annualReport2025.path, window.location.origin).href : window.location.href}`);
                           window.open(`mailto:?subject=${emailSubject}&body=${emailBody}`);
                         }}
                         className="flex-1 bg-white/10 text-white px-4 py-2 text-xs uppercase tracking-widest font-bold hover:bg-white/20 transition-all flex items-center justify-center gap-2"

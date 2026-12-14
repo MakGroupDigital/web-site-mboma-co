@@ -14,6 +14,7 @@ const SEOHead: React.FC = () => {
         "logo": { "@type": "ImageObject", "url": "https://www.mboma.org/logo-og.png" },
         "image": "https://www.mboma.org/og-image.png",
         "email": "co@mboma.org",
+        "telephone": "+243978324865",
         "foundingDate": "2024",
         "slogan": "Nous ne faisons pas du bruit. Nous laissons une trace.",
         "inLanguage": "fr",
@@ -25,7 +26,7 @@ const SEOHead: React.FC = () => {
           { "@type": "Place", "name": "Afrique" }
         ],
         "address": [
-          { "@type": "PostalAddress", "addressLocality": "Kinshasa", "addressRegion": "Kinshasa", "addressCountry": "CD" },
+          { "@type": "PostalAddress", "streetAddress": "16 Avenue Adama", "addressLocality": "Kinshasa", "addressRegion": "Kinshasa", "addressCountry": "CD" },
           { "@type": "PostalAddress", "addressLocality": "Brazzaville", "addressCountry": "CG" },
           { "@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR" }
         ],

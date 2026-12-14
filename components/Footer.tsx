@@ -18,7 +18,7 @@ const Footer: React.FC = () => {
       <div className="container mx-auto px-6 lg:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-20">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
@@ -30,7 +30,7 @@ const Footer: React.FC = () => {
           
           <div className="grid grid-cols-2 gap-8">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
@@ -42,7 +42,7 @@ const Footer: React.FC = () => {
               </ul>
             </motion.div>
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
@@ -54,7 +54,8 @@ const Footer: React.FC = () => {
                     co@mboma.org
                   </a>
                 </li>
-                <li className="text-sm text-white/30 italic">Document confidentiel & propriétaire</li>
+                <li className="text-sm text-white/70">16 Avenue Adama, Kinshasa, République démocratique du Congo</li>
+                <li><a href="tel:+243978324865" className="text-sm text-white/80 hover:underline">+243 978 324 865</a></li>
               </ul>
             </motion.div>
           </div>
