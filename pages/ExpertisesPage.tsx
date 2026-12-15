@@ -92,14 +92,23 @@ const ExpertisesPage: React.FC = () => {
         <nav aria-label="Prestations associées" className="mt-8 flex flex-wrap gap-x-6 gap-y-4 text-[#44602D]">
           <Link className="font-semibold underline underline-offset-4" to="/domaines">Consulter tous les domaines d’intervention</Link>
           {currentPath === 'transformation-numerique' && <>
+            <Link className="font-semibold underline underline-offset-4" to="/digitalisation-processus-institutionnels-rdc">Digitalisation des processus étatiques</Link>
+            <Link className="font-semibold underline underline-offset-4" to="/creation-applications-logiciels-kinshasa-rdc">Création d’applications et logiciels métiers</Link>
+            <Link className="font-semibold underline underline-offset-4" to="/interoperabilite-rdc">Interopérabilité des systèmes</Link>
             <Link className="font-semibold underline underline-offset-4" to="/audit-informatique-kinshasa">Comparer les formes d’audit informatique</Link>
             <Link className="font-semibold underline underline-offset-4" to="/audit-processus-travail-kinshasa">Audit des processus de travail</Link>
           </>}
           {currentPath === 'donnees' && <>
+            <Link className="font-semibold underline underline-offset-4" to="/gouvernance-des-donnees-rdc">Gouvernance des données</Link>
+            <Link className="font-semibold underline underline-offset-4" to="/traitement-donnees-massives-rdc">Collecte et traitement des données massives</Link>
             <Link className="font-semibold underline underline-offset-4" to="/audit-donnees-kinshasa">Audit des données à Kinshasa</Link>
             <Link className="font-semibold underline underline-offset-4" to="/data-science-rdc">Data science pour les entreprises en RDC</Link>
             <a className="font-semibold underline underline-offset-4" href="https://mboma-demos-partenaires.pages.dev/contexxe-cloud/">Voir le tableau de bord de démonstration (données fictives)</a>
           </>}
+          {currentPath === 'ingenierie-developpement' && <Link className="font-semibold underline underline-offset-4" to="/ingenierie-developpement-rdc">Méthode et livrables en ingénierie de développement</Link>}
+          {currentPath === 'blockchain' && <Link className="font-semibold underline underline-offset-4" to="/blockchain-rdc-afrique-australe">Conseil et développement blockchain</Link>}
+          {currentPath === 'ecosystemes-innovation' && <Link className="font-semibold underline underline-offset-4" to="/ecosystemes-clusters-industriels-rdc">Structurer un cluster industriel</Link>}
+          {currentPath === 'gouvernance-programmes' && <Link className="font-semibold underline underline-offset-4" to="/pilotage-programmes-projets-rdc">Pilotage de programmes complexes</Link>}
           {currentPath === 'gouvernance-programmes' && <Link className="font-semibold underline underline-offset-4" to="/audit-interne-kinshasa">Audit interne et contrôle interne</Link>}
         </nav>
       </div>

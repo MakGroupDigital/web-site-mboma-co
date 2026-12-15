@@ -1,191 +1,64 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import Logo from './Logo';
 
-const Header: React.FC = () => {
-  const location = useLocation();
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+const primary = [
+  ['Domaines', '/domaines'], ['Expertises', '/expertises'], ['Institution', '/institution'],
+  ['Rapports', '/rapports'], ['Partenaires', '/technology-partnership-program']
+];
+const secondary = [['Vision et valeurs', '/vision'], ['Architecture', '/architecture'], ['Masterclass', '/masterclass']];
+const focus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#44602D]';
+const action = 'inline-flex min-h-11 items-center justify-center rounded-md px-4 text-sm font-bold ' + focus;
 
+export default function Header() {
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const close = () => setOpen(false);
+  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        trigger.current?.focus();
+      }
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const handleClickOutside = () => {
-      setMobileMenuOpen(false);
-    };
-    if (mobileMenuOpen) {
-      document.addEventListener('click', handleClickOutside);
-    }
-    return () => document.removeEventListener('click', handleClickOutside);
-  }, [mobileMenuOpen]);
-
-  const navItems = [
-    { label: 'Institution', path: '/institution' },
-    { label: 'Vision & Valeurs', path: '/vision' },
-    { label: 'Expertises', path: '/expertises' },
-    { label: 'Domaines', path: '/domaines' },
-    { label: 'Architecture', path: '/architecture' },
-    { label: 'Rapports', path: '/rapports' },
-    { label: 'Partenaires', path: '/technology-partnership-program' },
-  ];
-
-  // Over the homepage video banner the bar is transparent, so it switches to light text.
-  const overBanner = !scrolled && location.pathname === '/';
-
-  return (
-    <>
-      <header 
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled || location.pathname !== '/' ? 'bg-white/95 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-8'
-        }`}
-      >
-        <div className="container mx-auto px-6 lg:px-12 flex justify-between items-center">
-          <Link to="/"
-            className="hover:opacity-90 transition-opacity"
-          >
-            <Logo variant={overBanner ? 'white' : 'color'} size="sm" />
-          </Link>
-
-          <nav className="hidden xl:flex items-center gap-4 2xl:gap-7">
-            {navItems.map((item) => (
-              <Link to={item.path} aria-current={location.pathname === item.path ? "page" : undefined} key={item.path}
-                className={`relative font-sans text-xs uppercase tracking-[0.15em] font-bold transition-colors group py-2 ${
-                  location.pathname === item.path ? 'text-institutional-green' : overBanner ? 'text-white/90 hover:text-white' : 'text-institutional-grey hover:text-institutional-green'
-                }`}
-              >
-                {item.label}
-                <motion.div 
-                  className="absolute bottom-0 left-0 h-[2px] bg-institutional-green"
-                  initial={{ width: 0 }}
-                  animate={{ width: location.pathname === item.path ? '100%' : 0 }}
-                  whileHover={{ width: '100%' }}
-                  transition={{ duration: 0.3 }}
-                />
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-6">
-            <a 
-              href="mailto:co@mboma.org" 
-              className={`hidden md:block border px-6 py-2 text-xs uppercase tracking-widest font-bold hover:bg-institutional-green hover:border-institutional-green hover:text-white transition-all transform hover:scale-105 active:scale-95 ${overBanner ? 'border-white/70 text-white' : 'border-institutional-green text-institutional-green'}`}
-            >
-              Nous Contacter
-            </a>
-            
-            <Link to="/audit-informatique-kinshasa" onClick={() => setMobileMenuOpen(false)}
-              className="hidden xl:block bg-institutional-orange text-white px-6 py-2 text-xs uppercase tracking-widest font-bold hover:bg-institutional-orange/90 transition-all transform hover:scale-105 active:scale-95"
-            >
-              Audit Gratuit
-            </Link>
-
-            <Link to="/masterclass" onClick={() => setMobileMenuOpen(false)}
-              className="hidden xl:block bg-institutional-green text-white px-6 py-2 text-xs uppercase tracking-widest font-bold hover:bg-institutional-green/90 transition-all transform hover:scale-105 active:scale-95"
-            >
-              Masterclass
-            </Link>
-            
-            <button 
-              onClick={(e) => {
-                e.stopPropagation();
-                setMobileMenuOpen(!mobileMenuOpen);
-              }}
-              className={`xl:hidden hover:text-institutional-green transition-colors relative z-60 ${overBanner ? 'text-white' : 'text-institutional-grey'}`}
-            >
-              <motion.div
-                animate={mobileMenuOpen ? { rotate: 180 } : { rotate: 0 }}
-                transition={{ duration: 0.3 }}
-              >
-                {mobileMenuOpen ? (
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                ) : (
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7" />
-                  </svg>
-                )}
-              </motion.div>
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 bg-black/50 z-40 xl:hidden"
-            onClick={() => setMobileMenuOpen(false)}
-          />
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: 'tween', duration: 0.3 }}
-            className="fixed top-0 right-0 h-full w-80 bg-white shadow-2xl z-50 xl:hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="p-8 pt-24">
-              <nav className="space-y-6">
-                {navItems.map((item) => (
-                  <Link to={item.path} onClick={() => setMobileMenuOpen(false)} key={item.path}
-                    className={`block w-full text-left font-sans text-lg font-bold transition-colors py-3 border-b border-gray-100 ${
-                      location.pathname === item.path ? 'text-institutional-green' : overBanner ? 'text-white/90 hover:text-white' : 'text-institutional-grey hover:text-institutional-green'
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </nav>
-              
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                className="mt-12 pt-8 border-t border-gray-100 space-y-4"
-              >
-                <a 
-                  href="mailto:co@mboma.org" 
-                  className="block w-full text-center border border-institutional-green px-6 py-3 text-sm uppercase tracking-widest font-bold text-institutional-green hover:bg-institutional-green hover:text-white transition-all"
-                >
-                  Nous Contacter
-                </a>
-                
-                <Link to="/audit-informatique-kinshasa" onClick={() => setMobileMenuOpen(false)}
-                  className="block w-full text-center bg-institutional-orange text-white px-6 py-3 text-sm uppercase tracking-widest font-bold hover:bg-institutional-orange/90 transition-all"
-                >
-                  Audit Gratuit
-                </Link>
-
-                <Link to="/masterclass" onClick={() => setMobileMenuOpen(false)}
-                  className="block w-full text-center bg-institutional-green text-white px-6 py-3 text-sm uppercase tracking-widest font-bold hover:bg-institutional-green/90 transition-all"
-                >
-                  Masterclass
-                </Link>
-              </motion.div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+  const navLink = ([label, path]: string[]) => (
+    <Link key={path} to={path} onClick={close} aria-current={pathname === path ? 'page' : undefined}
+      className={'block rounded px-3 py-3 text-sm font-semibold ' + focus + (pathname === path ? ' bg-[#E8F0E0] text-[#284421]' : ' text-[#26352A] hover:bg-[#F1F5ED]')}>{label}</Link>
   );
-};
 
-export default Header;
+  return <header className="fixed inset-x-0 top-0 z-50 border-b border-[#E2E8DD] bg-white text-[#26352A] shadow-sm">
+    <a href="#contenu-principal" className="sr-only rounded bg-white p-3 text-[#223621] focus:not-sr-only focus:absolute focus:left-3 focus:top-2 focus:z-10">Aller au contenu</a>
+    <div className="mx-auto flex h-16 max-w-[1500px] items-center justify-between gap-3 px-4 sm:px-6 xl:px-10">
+      <Link to="/" aria-label="MboMa & Co., accueil" onClick={close} className={'shrink-0 rounded ' + focus}><Logo size="sm" /></Link>
+      <nav aria-label="Navigation principale" className="hidden items-center gap-0.5 lg:flex xl:gap-2">{primary.map(navLink)}</nav>
+      <div className="flex shrink-0 items-center gap-2">
+        <a href="mailto:co@mboma.org" className={action + ' hidden border border-[#BECDB6] hover:bg-[#F1F5ED] sm:inline-flex'}>Contact</a>
+        <Link to="/audit-informatique-kinshasa" onClick={close} className={action + ' hidden bg-[#36552B] text-white hover:bg-[#274122] md:inline-flex'}>Audit gratuit</Link>
+        <button ref={trigger} type="button" aria-expanded={open} aria-controls="menu-navigation"
+          onClick={() => setOpen(value => !value)} className={action + ' gap-2 border border-[#BECDB6] hover:bg-[#F1F5ED]'}>
+          <span className="hidden sm:inline">{open ? 'Fermer' : 'Menu'}</span>
+          <span className="sr-only sm:hidden">{open ? 'Fermer le menu' : 'Ouvrir le menu'}</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <path d={open ? 'M6 6l12 12M18 6 6 18' : 'M4 6h16M4 12h16M4 18h16'} />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="menu-navigation" aria-label="Tous les accès" hidden={!open} className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-[#E2E8DD] bg-white">
+      <div className="mx-auto grid max-w-[1500px] gap-5 px-4 py-4 sm:grid-cols-2 sm:px-6 xl:px-10">
+        <div className="space-y-1"><p className="px-3 text-xs font-bold uppercase tracking-widest text-[#486241]">Le site</p>{primary.map(navLink)}</div>
+        <div className="space-y-1"><p className="px-3 text-xs font-bold uppercase tracking-widest text-[#486241]">Accès utiles</p>{secondary.map(navLink)}
+          {navLink(['Réserver un audit', '/audit-booking'])}
+          <a href="mailto:co@mboma.org" className={'block rounded px-3 py-3 text-sm font-semibold hover:bg-[#F1F5ED] ' + focus}>Nous contacter</a>
+        </div>
+      </div>
+    </nav>
+  </header>;
+}

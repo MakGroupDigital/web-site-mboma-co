@@ -6,6 +6,16 @@ import DataProcessingTerminal from '../components/DataProcessingTerminal';
 import ExpertiseCards from '../components/ExpertiseCards';
 import { BannerVideo, ProfileVideoModal, ProfileVideoPlayer, useIsMobileViewport } from '../components/ProfileVideo';
 
+const domainOverview = ['/expertises/transformation-numerique','/ecosystemes-clusters-industriels-rdc','/pilotage-programmes-projets-rdc'];
+const domainServiceLinks = [
+  ['/audit-informatique-kinshasa','/gouvernance-des-donnees-rdc','/interoperabilite-rdc'],
+  ['/hub-technologique-rdc','/politiques-innovation-rdc','/partenariats-public-prive-rdc'],
+  ['/maitrise-oeuvre-projets-kinshasa','/coordination-concertation-rdc','/suivi-evaluation-programmes-rdc']
+];
+const campaignServices: Record<string,string> = {
+  rgpd:'/conformite-protection-donnees-rdc', security:'/securite-numerique-rdc', cloud:'/infrastructure-cloud-rdc'
+};
+
 const HeroSection: React.FC = () => {
   const [filmOpen, setFilmOpen] = useState(false);
   const [bannerMuted, setBannerMuted] = useState(true);
@@ -182,7 +192,7 @@ const HeroSection: React.FC = () => {
                     className="border-l-4 border-institutional-green pl-8 hover:border-institutional-orange transition-colors group"
                   >
                     <h4 className="font-sans font-bold text-xl text-institutional-grey mb-4 group-hover:text-institutional-green transition-colors">
-                      {domain.title}
+                      <Link className="underline decoration-[#BDCAA9] underline-offset-4" to={domainOverview[i] ?? '/domaines'}>{domain.title}</Link>
                     </h4>
                     <p className="text-institutional-grey/70 font-serif leading-relaxed mb-6">
                       {domain.description}
@@ -191,7 +201,7 @@ const HeroSection: React.FC = () => {
                       {domain.services.map((service, j) => (
                         <li key={j} className="flex items-center gap-3 text-sm text-institutional-grey/60">
                           <span className="w-1 h-1 bg-institutional-orange rounded-full"></span>
-                          {service}
+                          <Link className="font-semibold text-[#36552B] underline underline-offset-4" to={domainServiceLinks[i]?.[j] ?? '/domaines'}>{service}</Link>
                         </li>
                       ))}
                     </ul>
@@ -246,7 +256,7 @@ const HeroSection: React.FC = () => {
               className="flex flex-col sm:flex-row items-center justify-center gap-4"
             >
               {AUDIT_CAMPAIGN.audits.map((audit, i) => (
-                <Link to="/audit-informatique-kinshasa"
+                <Link to={campaignServices[audit.id] ?? "/audit-informatique-kinshasa"}
                   key={audit.id}
                   className="bg-white text-institutional-green px-6 py-3 font-sans text-sm font-bold uppercase tracking-widest hover:bg-institutional-orange hover:text-white transition-all shadow-lg hover:shadow-xl transform hover:scale-105 group"
                 >
@@ -330,7 +340,7 @@ const HeroSection: React.FC = () => {
               transition={{ delay: 0.2 }}
               className="font-serif text-lg max-w-3xl mx-auto opacity-90"
             >
-              Découvrez comment nous transformons les données brutes en actifs numériques sécurisés et valorisés
+              De la collecte à l’analyse, découvrez comment préparer des données fiables, limiter les informations sensibles et évaluer leurs usages.
             </motion.p>
           </div>
 
@@ -344,26 +354,14 @@ const HeroSection: React.FC = () => {
             <DataProcessingTerminal />
           </motion.div>
 
-          <motion.div
-            initial={false}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.5 }}
-            className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8"
-          >
-            <div className="text-center">
-              <div className="text-4xl font-bold text-institutional-lightGreen mb-2">2.4M+</div>
-              <p className="text-sm text-white/60">Tokens générés par cycle</p>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-institutional-orange mb-2">340%</div>
-              <p className="text-sm text-white/60">ROI potentiel moyen</p>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-institutional-lightGreen mb-2">12</div>
-              <p className="text-sm text-white/60">Nœuds de sécurisation</p>
-            </div>
-          </motion.div>
+          <p className="mt-4 text-center text-sm text-white/75">Simulation illustrative : les valeurs affichées ne représentent ni des résultats clients ni une estimation de rendement.</p>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            {[
+              ['/traitement-donnees-massives-rdc','Collecte et traitement des données'],
+              ['/anonymisation-tokenisation-donnees-rdc','Anonymisation et tokenisation'],
+              ['/valorisation-donnees-rdc','Évaluation et valorisation']
+            ].map(([path,label])=><Link key={path} to={path} className="rounded-md border border-white/40 px-4 py-3 text-sm font-bold text-white hover:bg-white/10">{label}</Link>)}
+          </div>
         </div>
       </section>
 

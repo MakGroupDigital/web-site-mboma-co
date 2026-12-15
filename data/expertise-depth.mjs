@@ -102,6 +102,13 @@ export const expertiseDepth = {
   ],
   "transformation-numerique": [
     {
+      "title": "Définir la transformation à l’échelle de l’organisation",
+      "paragraphs": [
+        "Transformer une organisation suppose de décider quels services améliorer, quels référentiels partager et quelles compétences développer. MboMa accompagne des entreprises et institutions de Kinshasa et de RDC qui souhaitent passer d’outils isolés à une feuille de route commune. Nous définissons les résultats attendus avant de sélectionner les outils, par exemple traiter des demandes plus vite, réduire les doubles saisies ou mieux tracer les décisions.",
+        "Le choix d’un investissement tient compte de la capacité des équipes à l’exploiter, des coûts de support et des procédures qui doivent continuer sans accès permanent au réseau."
+      ]
+    },
+    {
       "title": "Partir du travail qui doit changer",
       "paragraphs": [
         "Un processus se numérise mal quand ses règles ne sont pas claires. Nous examinons le travail réel des équipes : les validations, les informations qui circulent, les documents papier et les doubles saisies. Nous distinguons ce qui doit être simplifié avant d’être automatisé, et ce qui peut rester dans les outils existants.",
@@ -124,8 +131,16 @@ export const expertiseDepth = {
       "paragraphs": [
         "Lorsque les demandes d’achat arrivent dans plusieurs boîtes e-mail, l’organisation peut tester un registre commun. La demande passe d’un formulaire à une validation puis au suivi par la finance. Le pilote mesure les dossiers retournés et le délai entre une demande complète et sa décision, sans promettre un gain avant d’avoir observé les résultats."
       ]
+    },
+    {
+      "title": "Déployer par étapes et suivre l’adoption",
+      "paragraphs": [
+        "Après le pilote, chaque vague dispose de critères de mise en service et d’une équipe responsable. Le plan d’accompagnement précise les formations, le canal de support, les retours utilisateurs et ce qui doit continuer si une bascule est retardée. La revue distingue la disponibilité de l’outil de son usage réel.",
+        "Les indicateurs peuvent suivre le délai entre demande et décision, le nombre de doubles saisies et la part de dossiers traités sans retour au papier. On fixe la situation de départ, puis on compare des périodes et des périmètres comparables avant de conclure."
+      ]
     }
   ],
+
   "donnees": [
     {
       "title": "Des sources au tableau de bord",

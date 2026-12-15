@@ -19,11 +19,13 @@ const Logo: React.FC<LogoProps> = ({ variant = 'color', size = 'md', showText = 
   };
 
   return (
-    <div className={`flex items-center gap-4 ${sizeClasses[size]}`}>
+    <div className={`flex items-center gap-2.5 sm:gap-3 ${sizeClasses[size]}`}>
       {/* Symbol: Stylized panda paw print in a circle */}
       <svg 
         viewBox="0 0 100 100" 
-        className="h-full w-auto" 
+        className="h-full w-auto shrink-0"
+        aria-hidden="true"
+        focusable="false" 
         fill="none" 
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -40,11 +42,11 @@ const Logo: React.FC<LogoProps> = ({ variant = 'color', size = 'md', showText = 
       {showText && (
         <>
           {/* Separator */}
-          <div className={`h-2/3 w-[1px] ${isWhite ? 'bg-white/40' : 'bg-gray-300'}`} />
+          <div className={`h-2/3 w-px shrink-0 ${isWhite ? 'bg-white/40' : 'bg-gray-300'}`} />
 
           {/* Logotype */}
           <span 
-            className="font-sans font-semibold tracking-wider text-xl lg:text-2xl" 
+            className={`whitespace-nowrap font-sans font-semibold leading-none ${size === 'sm' ? 'text-base sm:text-lg' : 'text-xl sm:text-2xl'}`} 
             style={{ color: textColor }}
           >
             MboMa & Co.

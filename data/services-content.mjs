@@ -1,5 +1,6 @@
 // Fiches publiques : exemples illustratifs, sans résultats clients non documentés.
-export const servicePages = [
+import { capabilities } from './capabilities.mjs';
+const auditsAndDataScience = [
   {
     "slug": "audit-securite-informatique-kinshasa",
     "title": "Audit de sécurité informatique à Kinshasa",
@@ -429,3 +430,4 @@ export const servicePages = [
     ]
   }
 ];
+export const servicePages = [...auditsAndDataScience, ...capabilities];
