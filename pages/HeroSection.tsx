@@ -86,6 +86,7 @@ const HeroSection: React.FC = () => {
               <span className="relative z-10">Entrer dans l'Institution</span>
               <motion.div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
             </Link>
+            <Link to="/domaines" className="w-full sm:w-auto border border-[#44602D] px-8 py-5 text-xs font-bold uppercase tracking-widest text-[#44602D] transition hover:bg-[#F1F6EB]">Voir nos domaines et audits</Link>
           </motion.div>
         </div>
       </section>

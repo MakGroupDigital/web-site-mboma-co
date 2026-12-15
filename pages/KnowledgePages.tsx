@@ -1,0 +1,126 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { servicePages } from '../data/services-content.mjs';
+
+type Section = { title: string; paragraphs: string[]; bullets?: string[] };
+type Service = { slug: string; title: string; description: string; intro: string; sections: Section[]; faq: { q: string; a: string }[] };
+const items: Service[] = servicePages;
+const textLink = 'font-semibold text-[#44602D] underline decoration-[#92A97B] underline-offset-4 hover:text-[#243F17]';
+const card = 'block h-full rounded-xl border border-[#D9E1D1] bg-white p-5 transition-colors hover:border-[#6E8F3A] hover:bg-[#F5F8F2]';
+const groupList = [
+  {title:'Systèmes, sécurité et cloud', why:'Pour comprendre la fiabilité des outils, les risques de sécurité et les conditions de reprise.', ids:['audit-systemes-informatiques-kinshasa','audit-securite-informatique-kinshasa','audit-infrastructure-cloud-kinshasa']},
+  {title:'Données et conformité opérationnelle', why:'Pour fiabiliser les chiffres, mieux maîtriser les traitements et construire des analyses utiles.', ids:['audit-donnees-kinshasa','audit-conformite-donnees-kinshasa','data-science-rdc']},
+  {title:'Contrôle interne et organisation du travail', why:'Pour clarifier les validations, réduire les attentes et mieux suivre les décisions.', ids:['audit-interne-kinshasa','audit-processus-travail-kinshasa']}
+];
+const groupFor=(s:string)=>groupList.find(g=>g.ids.includes(s));
+
+function Breadcrumb({title, service=false}:{title:string;service?:boolean}) {
+  return <nav aria-label="Fil d’Ariane" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-[#52614A]">
+    <Link to="/" className={textLink}>Accueil</Link><span aria-hidden="true">/</span>
+    {service && <><Link to="/domaines" className={textLink}>Domaines</Link><span aria-hidden="true">/</span></>}
+    <span aria-current="page">{title}</span>
+  </nav>;
+}
+function ServiceCards({slugs}:{slugs:string[]}) {
+  return <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {slugs.map(slug=>{
+      const item=items.find(x=>x.slug===slug);
+      if(!item)return null;
+      return <li key={slug}><Link className={card} to={'/'+slug}>
+        <span className="block text-lg font-bold leading-tight text-[#264020]">{item.title}</span>
+        <span className="mt-3 block text-sm leading-relaxed text-[#4C5547]">{item.description}</span>
+        <span aria-hidden="true" className="mt-4 block text-sm font-semibold text-[#44602D]">Lire la fiche →</span>
+      </Link></li>;
+    })}
+  </ul>;
+}
+export function AuditDirectory({includeDataScience=false}:{includeDataScience?:boolean}) {
+  return <div className="space-y-10">
+    {groupList.map(g=><section key={g.title}>
+      <h3 className="text-xl font-semibold text-[#20341B]">{g.title}</h3>
+      <p className="mb-4 mt-2 text-[#4C5547]">{g.why}</p>
+      <ServiceCards slugs={g.ids.filter(s=>includeDataScience||s!=='data-science-rdc')}/>
+    </section>)}
+  </div>;
+}
+
+export function DomainsPage() {
+  return <div className="bg-[#F6F8F4] pt-28 pb-16 text-[#20341B] lg:pt-36">
+    <div className="container mx-auto px-5 md:px-10">
+      <Breadcrumb title="Domaines d’intervention"/>
+      <header className="mb-12 max-w-4xl">
+        <p className="text-xs font-bold uppercase tracking-widest text-[#44602D]">MboMa &amp; Co. · Kinshasa, RDC</p>
+        <h1 className="my-4 text-4xl font-bold tracking-tight md:text-6xl">Domaines d’intervention</h1>
+        <p className="max-w-3xl text-lg leading-relaxed text-[#4C5547]">Choisissez une prestation selon la décision à prendre : sécuriser un système, fiabiliser des données, clarifier les contrôles internes ou améliorer un processus. Chaque fiche explique ce que nous examinons, comment nous travaillons et ce que vos équipes reçoivent.</p>
+      </header>
+      <section className="mb-14 rounded-xl border border-[#D9E1D1] bg-white p-6 md:p-9">
+        <h2 className="text-2xl font-bold">Choisir le bon audit</h2>
+        <ul className="mt-4 space-y-3 leading-relaxed text-[#465143]">
+          <li><strong>Un incident, des accès douteux ou une exposition ?</strong> Commencez par la sécurité informatique.</li>
+          <li><strong>Des pannes, des dépendances inconnues ou des coûts cloud mal compris ?</strong> Regardez les systèmes informatiques ou l’infrastructure cloud.</li>
+          <li><strong>Des tableaux de bord contradictoires ?</strong> Commencez par l’audit des données, avant d’envisager une prévision ou un projet de data science.</li>
+          <li><strong>Des dossiers qui stagnent ?</strong> L’audit des processus reconstitue leur parcours. L’audit interne examine plutôt les validations et la maîtrise des risques.</li>
+        </ul>
+        <Link className={textLink+' mt-5 inline-block'} to="/audit-informatique-kinshasa">Voir le guide de l’audit informatique</Link>
+      </section>
+      <section><h2 className="mb-6 text-3xl font-bold">Prestations détaillées</h2><AuditDirectory includeDataScience/></section>
+      <section className="mt-14 rounded-xl bg-[#223621] p-7 text-white">
+        <h2 className="text-2xl font-bold">Au-delà des audits</h2>
+        <p className="mb-5 mt-3 max-w-3xl leading-relaxed">Nos expertises couvrent aussi la transformation numérique, le pilotage des programmes, la structuration d’écosystèmes, l’ingénierie du développement et l’étude de registres partagés.</p>
+        <Link to="/expertises" className="font-bold text-[#D7E8C6] underline underline-offset-4">Voir toutes les expertises MboMa</Link>
+      </section>
+    </div>
+  </div>;
+}
+
+export function ServiceDetailPage({slug}:{slug:string}) {
+  const page=items.find(item=>item.slug===slug);
+  if(!page)return null;
+  const group=groupFor(slug)!;
+  const cta=slug==='data-science-rdc'?'Parler de votre projet data':'Cadrer votre audit';
+  const related=group.ids.filter(s=>s!==slug);
+  const isAudit=slug!=='data-science-rdc';
+  const canonical='https://www.mboma.org/'+slug;
+  const schema={
+    '@context':'https://schema.org','@type':'Service','name':page.title,'description':page.description,'url':canonical,
+    'provider':{'@id':'https://www.mboma.org/#organization'},
+    'areaServed':[{'@type':'City','name':'Kinshasa'},{'@type':'Country','name':'République démocratique du Congo'}]
+  };
+  return <article className="bg-[#F6F8F4] pt-28 pb-16 text-[#20341B] lg:pt-36">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
+    <div className="container mx-auto px-5 md:px-10">
+      <Breadcrumb title={page.title} service/>
+      <header className="mb-11 max-w-4xl">
+        <p className="mb-3 text-xs font-bold uppercase tracking-widest text-[#44602D]">{group.title}</p>
+        <h1 className="text-4xl font-bold tracking-tight md:text-6xl">{page.title}</h1>
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[#465143]">{page.intro}</p>
+        <a className="mt-6 inline-block rounded-md bg-[#36552B] px-5 py-3 font-bold text-white hover:bg-[#264020]" href={'mailto:co@mboma.org?subject='+encodeURIComponent(page.title)}>{cta}</a>
+      </header>
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_240px]">
+        <div className="space-y-5">
+          {page.sections.map((section,i)=><section id={'section-'+(i+1)} key={section.title} className="scroll-mt-32 rounded-xl border border-[#D9E1D1] bg-white p-6 md:p-9">
+            <h2 className="mb-4 text-2xl font-bold leading-tight md:text-3xl">{section.title}</h2>
+            {section.paragraphs.map(p=><p key={p} className="mb-3 max-w-[74ch] leading-relaxed text-[#465143]">{p}</p>)}
+            {section.bullets?.length ? <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-[#465143]">{section.bullets.map(b=><li key={b}>{b}</li>)}</ul>:null}
+          </section>)}
+          <section id="questions" className="scroll-mt-32 rounded-xl border border-[#D9E1D1] bg-white p-6 md:p-9">
+            <h2 className="mb-5 text-2xl font-bold">Questions fréquentes</h2>
+            {page.faq.map(f=><div key={f.q} className="border-t border-[#E2E8DC] py-4">
+              <h3 className="font-semibold">{f.q}</h3><p className="mt-2 max-w-[74ch] leading-relaxed text-[#465143]">{f.a}</p>
+            </div>)}
+          </section>
+        </div>
+        <aside className="order-first rounded-xl border border-[#D9E1D1] bg-white p-5 lg:order-none lg:sticky lg:top-28">
+          <nav aria-label="Sommaire"><h2 className="mb-3 font-bold">Sur cette page</h2>
+          <ul className="space-y-3 text-sm">
+            {page.sections.map((s,i)=><li key={s.title}><a className={textLink} href={'#section-'+(i+1)}>{s.title}</a></li>)}
+            <li><a href="#questions" className={textLink}>Questions fréquentes</a></li>
+          </ul></nav>
+        </aside>
+      </div>
+      <section className="mt-12"><h2 className="mb-5 text-2xl font-bold">À lire aussi</h2><ServiceCards slugs={related}/>
+        <Link className={textLink+' mt-5 inline-block'} to={isAudit?'/audit-informatique-kinshasa':'/expertises/donnees'}>{isAudit?'Comparer les types d’audit':'Voir l’expertise Données'}</Link>
+      </section>
+    </div>
+  </article>;
+}

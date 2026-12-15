@@ -5,6 +5,7 @@ import { Helmet } from 'react-helmet-async';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import SEOHead from './components/SEOHead';
+import { servicePages } from './data/services-content.mjs';
 import { routes } from './routes';
 import { publicPaths, canonicalPathFor } from './site-paths.mjs';
 
@@ -30,6 +31,11 @@ const defaultSeo: SeoEntry = {
 };
 
 const seoData: Record<string, SeoEntry> = {
+  ...Object.fromEntries(servicePages.map((p: {slug:string;title:string;description:string}) => ['/'+p.slug, {...defaultSeo,title:p.title,description:p.description}])),
+  '/domaines': {
+    ...defaultSeo, title:'Domaines d’intervention et audits en RDC',
+    description:'Comparez les domaines d’intervention de MboMa & Co. à Kinshasa : audits, data science, transformation numérique et gouvernance.'
+  },
   '/': {
     ...defaultSeo
   },
