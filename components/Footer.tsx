@@ -1,81 +1,47 @@
+
 import React from 'react';
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import Logo from './Logo';
 import { BRAND_SLOGAN } from '../constants';
+import { quickNavigation } from '../data/navigation.mjs';
 
-const Footer: React.FC = () => {
-  return (
-    <footer className="bg-institutional-grey text-white py-16 lg:py-24 relative overflow-hidden">
-      {/* Background patterns */}
-      <div className="absolute inset-0 opacity-[0.02] pointer-events-none">
-        <div className="grid grid-cols-6 h-full w-full">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="border-r border-white h-full" />
-          ))}
+const linkStyle = 'block rounded py-2 text-sm leading-snug text-[#E3EDDF] underline-offset-4 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#CBDFBC]';
+
+export default function Footer() {
+  return <footer className="bg-[#213424] text-white">
+    <div className="mx-auto max-w-[1500px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
+      <div className="grid gap-8 border-b border-white/15 pb-9 md:grid-cols-2">
+        <div>
+          <Link to="/" className="inline-block rounded focus-visible:outline focus-visible:outline-2"><Logo variant="white" size="md" /></Link>
+          <p className="mt-5 max-w-md font-serif italic text-[#E3EDDF]">« {BRAND_SLOGAN} »</p>
+        </div>
+        <div>
+          <h2 className="mb-2 text-lg font-bold">Contact à Kinshasa</h2>
+          <address className="not-italic text-[#E3EDDF]">
+            <p>16 Avenue Adama, Kinshasa, République démocratique du Congo</p>
+            <div className="mt-2 flex flex-wrap gap-x-6">
+              <a className={linkStyle} href="mailto:co@mboma.org">co@mboma.org</a>
+              <a className={linkStyle} href="tel:+243978324865">+243 978 324 865</a>
+            </div>
+          </address>
         </div>
       </div>
-
-      <div className="container mx-auto px-6 lg:px-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-20">
-          <motion.div
-            initial={false}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <Logo variant="white" size="md" />
-            <p className="mt-8 text-white/70 max-w-md font-serif italic text-lg leading-relaxed">
-              « {BRAND_SLOGAN} »
-            </p>
-          </motion.div>
-          
-          <div className="grid grid-cols-2 gap-8">
-            <motion.div
-              initial={false}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-            >
-              <h4 className="text-institutional-lightGreen uppercase tracking-widest text-xs font-bold mb-6">Institution</h4>
-              <ul className="space-y-4">
-                <li><span className="text-sm text-white/40 block">Brazzaville / Kinshasa / Paris</span></li>
-                <li><span className="text-sm text-white/40 block">Panafricanisme Moderne</span></li>
-              </ul>
-            </motion.div>
-            <motion.div
-              initial={false}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-            >
-              <h4 className="text-institutional-lightGreen uppercase tracking-widest text-xs font-bold mb-6">Contact</h4>
-              <ul className="space-y-4">
-                <li>
-                  <a href="mailto:co@mboma.org" className="text-sm hover:text-institutional-orange text-white/60 transition-colors block">
-                    co@mboma.org
-                  </a>
-                </li>
-                <li className="text-sm text-white/70">16 Avenue Adama, Kinshasa, République démocratique du Congo</li>
-                <li><a href="tel:+243978324865" className="text-sm text-white/80 hover:underline">+243 978 324 865</a></li>
-              </ul>
-            </motion.div>
-          </div>
+      <nav aria-label="Liens utiles et accès rapides" className="py-9">
+        <h2 className="mb-5 text-2xl font-bold">Liens utiles et accès rapides</h2>
+        <ul className="mb-8 flex flex-wrap gap-x-6 border-b border-white/15 pb-5">
+          {quickNavigation[0].links.map(({path,label}) => <li key={path}><Link className={linkStyle} to={path}>{label}</Link></li>)}
+        </ul>
+        <div className="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {quickNavigation.slice(1).map(group => <details key={group.title} className="rounded-lg border border-white/20 bg-white/5 px-4">
+            <summary className="cursor-pointer rounded py-3 font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#CBDFBC]">{group.title}</summary>
+            <ul className="border-t border-white/15 pb-2 pt-1">{group.links.map(({path,label}) => <li key={path}><Link className={linkStyle} to={path}>{label}</Link></li>)}</ul>
+          </details>)}
         </div>
-        
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-xs text-white/40 tracking-widest uppercase">
-            © {new Date().getFullYear()} MboMa & Co. Tous droits réservés.
-          </p>
-          <div className="flex items-center gap-8">
-            {['Stratégie', 'Innovation', 'Développement'].map((item, i) => (
-              <span key={i} className="text-[10px] text-white/30 uppercase tracking-[0.2em]">
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
+      </nav>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5 text-sm text-[#D3E2CD]">
+        <p>© {new Date().getFullYear()} MboMa &amp; Co. Tous droits réservés.</p>
+        <a className={linkStyle} href="/sitemap.xml">Plan du site (XML)</a>
       </div>
-    </footer>
-  );
-};
-
-export default Footer;
+    </div>
+  </footer>;
+}

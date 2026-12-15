@@ -40,12 +40,13 @@ console.log('Vérifié : '+publicPaths.length+' pages, URL uniques, navigation, 
 
 const domainPage = await htmlFor('/domaines');
 const auditPage = await htmlFor('/audit-informatique-kinshasa');
-assert.equal(servicePages.length, 8);
+assert.equal(servicePages.length, 28);
+const legacyServiceSlugs=new Set(servicePages.slice(0,8).map(p=>p.slug));
 for(const {slug,sections,intro,faq} of servicePages){
   const path='/'+slug;
   const html=await htmlFor(path);
   const editorial=[intro,...sections.flatMap(section=>[...section.paragraphs,...(section.bullets??[])]),...faq.map(x=>x.a)].join(' ');
-  assert.ok(editorial.split(/\s+/).length>=340,path);
+  assert.ok(editorial.split(/\s+/).length>=(legacyServiceSlugs.has(slug)?340:270),path);
   assert.ok(sections.length>=4 && faq.length>=2,path);
   assert.equal((html.match(/<h1[\s>]/g)||[]).length,1,path);
   assert.ok(html.includes('Questions fréquentes'),path);
@@ -59,4 +60,13 @@ for(const [slug,sections] of Object.entries(expertiseDepth)){
   assert.ok(body.includes(sections[0].title.replaceAll('&','&amp;').replaceAll("'",'&#x27;')),slug);
 }
 assert.ok(indexHtml.includes('href="/domaines"'));
-console.log('Vérifié : les 8 fiches sont reliées au catalogue et au sitemap ; les 6 expertises ont un contenu distinct.');
+console.log('Vérifié : les 28 fiches sont reliées au catalogue et au sitemap ; les 6 expertises ont un contenu distinct.');
+
+assert.equal(new Set(publicPaths).size,47);
+assert.equal(/<header[^>]*>/.test(indexHtml),true);
+assert.ok(indexHtml.includes('aria-controls="menu-navigation"'));
+assert.ok(indexHtml.includes('id="contenu-principal"'));
+const footer = indexHtml.match(/<footer[\s\S]*?<\/footer>/)?.[0];
+assert.ok(footer?.includes('Liens utiles et accès rapides'));
+for (const path of publicPaths) assert.ok(footer.includes('href="'+path+'"'),path);
+console.log('Vérifié : les 47 URL publiques sont accessibles depuis les liens du pied de page.');

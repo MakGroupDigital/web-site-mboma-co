@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { servicePages } from '../data/services-content.mjs';
 
+import { capabilityGroups } from '../data/capabilities.mjs';
+
 type Section = { title: string; paragraphs: string[]; bullets?: string[] };
 type Service = { slug: string; title: string; description: string; intro: string; sections: Section[]; faq: { q: string; a: string }[] };
 const items: Service[] = servicePages;
@@ -12,7 +14,16 @@ const groupList = [
   {title:'Données et conformité opérationnelle', why:'Pour fiabiliser les chiffres, mieux maîtriser les traitements et construire des analyses utiles.', ids:['audit-donnees-kinshasa','audit-conformite-donnees-kinshasa','data-science-rdc']},
   {title:'Contrôle interne et organisation du travail', why:'Pour clarifier les validations, réduire les attentes et mieux suivre les décisions.', ids:['audit-interne-kinshasa','audit-processus-travail-kinshasa']}
 ];
-const groupFor=(s:string)=>groupList.find(g=>g.ids.includes(s));
+const groupFor=(s:string)=>[...groupList,...capabilityGroups].find(g=>g.ids.includes(s));
+const focusedLinks:Record<string,string[]> = {
+  'securite-numerique-rdc':['audit-securite-informatique-kinshasa'],
+  'infrastructure-cloud-rdc':['audit-infrastructure-cloud-kinshasa'],
+  'gouvernance-des-donnees-rdc':['audit-donnees-kinshasa'],
+  'conformite-protection-donnees-rdc':['audit-conformite-donnees-kinshasa'],
+  'traitement-donnees-massives-rdc':['data-science-rdc'],
+  'anonymisation-tokenisation-donnees-rdc':['audit-conformite-donnees-kinshasa'],
+  'digitalisation-processus-institutionnels-rdc':['interoperabilite-rdc','maitrise-oeuvre-projets-kinshasa'],
+};
 
 function Breadcrumb({title, service=false}:{title:string;service?:boolean}) {
   return <nav aria-label="Fil d’Ariane" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-[#52614A]">
@@ -51,9 +62,22 @@ export function DomainsPage() {
       <header className="mb-12 max-w-4xl">
         <p className="text-xs font-bold uppercase tracking-widest text-[#44602D]">MboMa &amp; Co. · Kinshasa, RDC</p>
         <h1 className="my-4 text-4xl font-bold tracking-tight md:text-6xl">Domaines d’intervention</h1>
-        <p className="max-w-3xl text-lg leading-relaxed text-[#4C5547]">Choisissez une prestation selon la décision à prendre : sécuriser un système, fiabiliser des données, clarifier les contrôles internes ou améliorer un processus. Chaque fiche explique ce que nous examinons, comment nous travaillons et ce que vos équipes reçoivent.</p>
+        <p className="max-w-3xl text-lg leading-relaxed text-[#4C5547]">Choisissez la prestation adaptée à votre projet : moderniser une institution, créer un outil métier, structurer une filière, piloter un programme ou exploiter vos données. Chaque fiche détaille les étapes de travail, les livrables et un cas d’usage.</p>
       </header>
-      <section className="mb-14 rounded-xl border border-[#D9E1D1] bg-white p-6 md:p-9">
+      <nav aria-label="Familles de services" className="mb-10 flex flex-wrap gap-5 text-sm">
+        {capabilityGroups.map((g,i)=><a key={g.title} className={textLink} href={'#famille-'+(i+1)}>{g.title}</a>)}
+        <a className={textLink} href="#audits">Audits et data science</a>
+      </nav>
+      <section className="mb-14 space-y-10" aria-label="Catalogue des services">
+        <h2 className="text-3xl font-bold">Services par domaine</h2>
+        <p><Link className={textLink} to="/expertises/transformation-numerique">Transformation numérique à Kinshasa et en RDC</Link></p>
+        {capabilityGroups.map((g,i)=><section key={g.title} id={'famille-'+(i+1)} className="scroll-mt-24">
+          <h3 className="text-xl font-semibold">{g.title}</h3>
+          <p className="mb-4 mt-2 text-[#4C5547]">{g.why}</p>
+          <ServiceCards slugs={g.ids}/>
+        </section>)}
+      </section>
+      <section id="audits" className="scroll-mt-24 mb-14 rounded-xl border border-[#D9E1D1] bg-white p-6 md:p-9">
         <h2 className="text-2xl font-bold">Choisir le bon audit</h2>
         <ul className="mt-4 space-y-3 leading-relaxed text-[#465143]">
           <li><strong>Un incident, des accès douteux ou une exposition ?</strong> Commencez par la sécurité informatique.</li>
@@ -77,9 +101,10 @@ export function ServiceDetailPage({slug}:{slug:string}) {
   const page=items.find(item=>item.slug===slug);
   if(!page)return null;
   const group=groupFor(slug)!;
-  const cta=slug==='data-science-rdc'?'Parler de votre projet data':'Cadrer votre audit';
-  const related=group.ids.filter(s=>s!==slug);
-  const isAudit=slug!=='data-science-rdc';
+  const isAudit=slug.startsWith('audit-');
+  const isDataScience=slug==='data-science-rdc';
+  const cta=isAudit?'Cadrer votre audit':isDataScience?'Parler de votre projet data':'Parler de votre projet';
+  const related=[...new Set([...(focusedLinks[slug]??[]),...group.ids.filter(s=>s!==slug)])].slice(0,3);
   const canonical='https://www.mboma.org/'+slug;
   const schema={
     '@context':'https://schema.org','@type':'Service','name':page.title,'description':page.description,'url':canonical,
@@ -103,6 +128,7 @@ export function ServiceDetailPage({slug}:{slug:string}) {
             {section.paragraphs.map(p=><p key={p} className="mb-3 max-w-[74ch] leading-relaxed text-[#465143]">{p}</p>)}
             {section.bullets?.length ? <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-[#465143]">{section.bullets.map(b=><li key={b}>{b}</li>)}</ul>:null}
           </section>)}
+          {slug==='conformite-protection-donnees-rdc' && <p className="max-w-[74ch] px-2 text-sm leading-relaxed">Texte de référence européen : <a className={textLink} href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra">RGPD sur EUR-Lex</a> (voir notamment le champ d’application territorial).</p>}
           <section id="questions" className="scroll-mt-32 rounded-xl border border-[#D9E1D1] bg-white p-6 md:p-9">
             <h2 className="mb-5 text-2xl font-bold">Questions fréquentes</h2>
             {page.faq.map(f=><div key={f.q} className="border-t border-[#E2E8DC] py-4">
@@ -119,7 +145,7 @@ export function ServiceDetailPage({slug}:{slug:string}) {
         </aside>
       </div>
       <section className="mt-12"><h2 className="mb-5 text-2xl font-bold">À lire aussi</h2><ServiceCards slugs={related}/>
-        <Link className={textLink+' mt-5 inline-block'} to={isAudit?'/audit-informatique-kinshasa':'/expertises/donnees'}>{isAudit?'Comparer les types d’audit':'Voir l’expertise Données'}</Link>
+        <Link className={textLink+' mt-5 inline-block'} to={isAudit?'/audit-informatique-kinshasa':isDataScience?'/expertises/donnees':'/domaines'}>{isAudit?'Comparer les types d’audit':isDataScience?'Voir l’expertise Données':'Voir tous les services'}</Link>
       </section>
     </div>
   </article>;

@@ -276,7 +276,7 @@ const App: React.FC = () => {
       <SEOHead />
       <ScrollToTop />
       <Header />
-      <main className="relative pt-0">
+      <main id="contenu-principal" tabIndex={-1} className="relative pt-0">
         <AnimatePresence mode="wait" initial={false}>
           {element || <section className="container mx-auto px-6 py-40">
             <h1 className="text-4xl font-bold mb-6">Page introuvable</h1>
