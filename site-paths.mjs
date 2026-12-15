@@ -1,8 +1,10 @@
+import { servicePages } from "./data/services-content.mjs";
 export const publicPaths = [
  '/', '/institution','/vision','/expertises','/architecture','/rapports','/audit-booking','/masterclass','/moni_offer',
  '/expertises/transformation-numerique','/expertises/ecosystemes-innovation','/expertises/gouvernance-programmes',
  '/expertises/ingenierie-developpement','/expertises/donnees','/expertises/blockchain',
- '/audit-informatique-kinshasa','/technology-partnership-program','/rapports/rapport-annuel-2025'
+ '/audit-informatique-kinshasa','/technology-partnership-program','/rapports/rapport-annuel-2025', '/domaines',
+ ...servicePages.map(p => '/'+p.slug)
 ];
 const slugs = publicPaths.filter(p=>p.startsWith('/expertises/')).map(p=>p.split('/').at(-1));
 const oldSlugs = {'pilotage-programmes':'gouvernance-programmes','traitement-donnees':'donnees','valorisation-donnees':'donnees'};

@@ -31,6 +31,7 @@ const Header: React.FC = () => {
     { label: 'Institution', path: '/institution' },
     { label: 'Vision & Valeurs', path: '/vision' },
     { label: 'Expertises', path: '/expertises' },
+    { label: 'Domaines', path: '/domaines' },
     { label: 'Architecture', path: '/architecture' },
     { label: 'Rapports', path: '/rapports' },
     { label: 'Partenaires', path: '/technology-partnership-program' },
@@ -53,7 +54,7 @@ const Header: React.FC = () => {
             <Logo variant={overBanner ? 'white' : 'color'} size="sm" />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-4 xl:gap-8">
+          <nav className="hidden xl:flex items-center gap-4 2xl:gap-7">
             {navItems.map((item) => (
               <Link to={item.path} aria-current={location.pathname === item.path ? "page" : undefined} key={item.path}
                 className={`relative font-sans text-xs uppercase tracking-[0.15em] font-bold transition-colors group py-2 ${
@@ -81,13 +82,13 @@ const Header: React.FC = () => {
             </a>
             
             <Link to="/audit-informatique-kinshasa" onClick={() => setMobileMenuOpen(false)}
-              className="hidden lg:block bg-institutional-orange text-white px-6 py-2 text-xs uppercase tracking-widest font-bold hover:bg-institutional-orange/90 transition-all transform hover:scale-105 active:scale-95"
+              className="hidden xl:block bg-institutional-orange text-white px-6 py-2 text-xs uppercase tracking-widest font-bold hover:bg-institutional-orange/90 transition-all transform hover:scale-105 active:scale-95"
             >
               Audit Gratuit
             </Link>
 
             <Link to="/masterclass" onClick={() => setMobileMenuOpen(false)}
-              className="hidden lg:block bg-institutional-green text-white px-6 py-2 text-xs uppercase tracking-widest font-bold hover:bg-institutional-green/90 transition-all transform hover:scale-105 active:scale-95"
+              className="hidden xl:block bg-institutional-green text-white px-6 py-2 text-xs uppercase tracking-widest font-bold hover:bg-institutional-green/90 transition-all transform hover:scale-105 active:scale-95"
             >
               Masterclass
             </Link>
@@ -97,7 +98,7 @@ const Header: React.FC = () => {
                 e.stopPropagation();
                 setMobileMenuOpen(!mobileMenuOpen);
               }}
-              className={`lg:hidden hover:text-institutional-green transition-colors relative z-60 ${overBanner ? 'text-white' : 'text-institutional-grey'}`}
+              className={`xl:hidden hover:text-institutional-green transition-colors relative z-60 ${overBanner ? 'text-white' : 'text-institutional-grey'}`}
             >
               <motion.div
                 animate={mobileMenuOpen ? { rotate: 180 } : { rotate: 0 }}
@@ -125,7 +126,7 @@ const Header: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+            className="fixed inset-0 bg-black/50 z-40 xl:hidden"
             onClick={() => setMobileMenuOpen(false)}
           />
         )}
@@ -138,7 +139,7 @@ const Header: React.FC = () => {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'tween', duration: 0.3 }}
-            className="fixed top-0 right-0 h-full w-80 bg-white shadow-2xl z-50 lg:hidden"
+            className="fixed top-0 right-0 h-full w-80 bg-white shadow-2xl z-50 xl:hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-8 pt-24">
