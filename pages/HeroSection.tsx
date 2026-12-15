@@ -105,11 +105,11 @@ const HeroSection: React.FC = () => {
       {/* Section: Metrics */}
       <section className="py-20 bg-institutional-grey text-white border-y border-white/5">
         <div className="container mx-auto px-6 lg:px-12">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-10 lg:grid-cols-4 lg:gap-8">
             {IMPACT_METRICS.map((metric, i) => (
               <motion.div key={i} initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="text-center">
-                <span className="block text-4xl lg:text-5xl font-sans font-bold text-institutional-lightGreen mb-2">{metric.value}</span>
-                <span className="block text-[10px] uppercase tracking-[0.4em] font-medium text-white/40">{metric.label}</span>
+                <span className="mb-2 block font-sans text-[clamp(1.125rem,5.5vw,2.25rem)] font-bold leading-tight text-institutional-lightGreen [overflow-wrap:anywhere] lg:text-4xl xl:text-5xl">{metric.value}</span>
+                <span className="block text-[10px] font-medium uppercase tracking-wider text-white/70 sm:tracking-[0.25em]">{metric.label}</span>
               </motion.div>
             ))}
           </div>
