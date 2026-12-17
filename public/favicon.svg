@@ -1,16 +1,9 @@
-<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-  <!-- Background circle -->
-  <circle cx="50" cy="50" r="48" fill="#6E8F3A"/>
-  
-  <!-- Paw print design -->
-  <!-- Top pads -->
-  <ellipse cx="35" cy="35" rx="6" ry="8" fill="#FFFFFF" opacity="0.9"/>
-  <ellipse cx="50" cy="30" rx="6" ry="8" fill="#FFFFFF" opacity="0.9"/>
-  <ellipse cx="65" cy="35" rx="6" ry="8" fill="#FFFFFF" opacity="0.9"/>
-  
-  <!-- Main pad -->
-  <ellipse cx="50" cy="60" rx="15" ry="12" fill="#FFFFFF" opacity="0.9"/>
-  
-  <!-- Small accent -->
-  <circle cx="50" cy="75" r="3" fill="#C8742A"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="48" stroke="#6E8F3A" stroke-width="3" />
+
+        <ellipse cx="32" cy="38" rx="8" ry="10" fill="#6E8F3A" />
+        <ellipse cx="44" cy="28" rx="8" ry="10" fill="#6E8F3A" />
+        <ellipse cx="58" cy="28" rx="8" ry="10" fill="#6E8F3A" />
+        <ellipse cx="70" cy="38" rx="8" ry="10" fill="#6E8F3A" />
+
+        <path d="M30 65C30 55 40 50 50 50C60 50 72 55 72 65C72 75 60 82 50 82C40 82 30 75 30 65Z" fill="#6E8F3A" />
+      </svg>

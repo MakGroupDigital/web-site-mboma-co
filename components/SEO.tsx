@@ -14,7 +14,7 @@ const SEO: React.FC<SEOProps> = ({
   title,
   description,
   url = 'https://www.mboma.org',
-  image = 'https://www.mboma.org/og-image.png',
+  image = 'https://www.mboma.org/mboma-logo-partage.png',
   type = 'website',
   keywords = 'MboMa, Afrique, gouvernance, innovation, développement, souveraineté, technologie, panafricain'
 }) => {

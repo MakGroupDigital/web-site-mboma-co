@@ -24,8 +24,8 @@ const defaultSeo: SeoEntry = {
   title: 'Conseil en transformation numérique et gouvernance à Kinshasa',
   description: 'À Kinshasa et en RDC, MboMa & Co. accompagne entreprises et institutions en transformation numérique, audit informatique, gouvernance et valorisation des données.',
   keywords: 'MboMa, Afrique, gouvernance, innovation, developpement, souverainete, technologie, panafricain, consulting',
-  image: '/logo-og.png',
-  imageAlt: 'MboMa & Co. - Institution Panafricaine',
+  image: '/mboma-logo-partage.png',
+  imageAlt: 'Logo MboMa & Co.',
   type: 'website',
   robots: 'index, follow'
 };
@@ -43,8 +43,8 @@ const seoData: Record<string, SeoEntry> = {
     title: 'Institution',
     description: 'Découvrez MboMa & Co., une institution panafricaine dédiée au pilotage stratégique et à la gouvernance de projets complexes en Afrique.',
     keywords: 'institution panafricaine, gouvernance, Afrique, pilotage strategique, MboMa',
-    image: '/og-image.png',
-    imageAlt: 'Page Institution - MboMa & Co.',
+    image: defaultSeo.image,
+    imageAlt: defaultSeo.imageAlt,
     type: 'website',
     robots: 'index, follow'
   },
@@ -52,8 +52,8 @@ const seoData: Record<string, SeoEntry> = {
     title: 'Vision & Valeurs',
     description: 'Notre vision : bâtir une Afrique souveraine par l\'innovation et la gouvernance. Découvrez les valeurs qui guident MboMa & Co.',
     keywords: 'vision, valeurs, Afrique souveraine, innovation africaine, MboMa',
-    image: '/og-image.png',
-    imageAlt: 'Page Vision & Valeurs - MboMa & Co.',
+    image: defaultSeo.image,
+    imageAlt: defaultSeo.imageAlt,
     type: 'website',
     robots: 'index, follow'
   },
@@ -61,8 +61,8 @@ const seoData: Record<string, SeoEntry> = {
     title: 'Expertises du cabinet MboMa & Co.',
     description: 'Découvrez toutes les expertises de MboMa & Co. à Kinshasa et en RDC : transformation numérique, gouvernance de programmes, données, blockchain, ingénierie du développement et structuration d’écosystèmes.',
     keywords: 'expertises Kinshasa, expertises RDC, cabinet conseil Kinshasa, transformation numérique RDC, gouvernance, pilotage de projets, données, blockchain, MboMa & Co.',
-    image: '/og-image.png',
-    imageAlt: 'Expertises de MboMa & Co. à Kinshasa et en RDC',
+    image: defaultSeo.image,
+    imageAlt: defaultSeo.imageAlt,
     type: 'website',
     robots: 'index, follow'
   },
@@ -70,8 +70,8 @@ const seoData: Record<string, SeoEntry> = {
     title: 'Transformation numérique en RDC',
     description: 'Conseil et transformation numérique en RDC : audit, stratégie, gouvernance des données, interopérabilité, cybersécurité institutionnelle et services publics numériques.',
     keywords: 'transformation numérique RDC, transformation digitale Kinshasa, audit numérique RDC, gouvernance des données, cybersécurité Kinshasa, MboMa & Co.',
-    image: '/og-image.png',
-    imageAlt: 'Transformation numérique en RDC',
+    image: defaultSeo.image,
+    imageAlt: defaultSeo.imageAlt,
     type: 'article',
     robots: 'index, follow'
   },
@@ -79,8 +79,8 @@ const seoData: Record<string, SeoEntry> = {
     title: 'Structuration d’écosystèmes d’innovation',
     description: 'Structuration de hubs technologiques, écosystèmes d’innovation, partenariats stratégiques et incubateurs en RDC et en Afrique centrale.',
     keywords: 'structuration écosystèmes RDC, hub technologique Kinshasa, innovation Kinshasa, incubateur RDC, partenariat public privé, MboMa & Co.',
-    image: '/og-image.png',
-    imageAlt: 'Structuration d’écosystèmes d’innovation',
+    image: defaultSeo.image,
+    imageAlt: defaultSeo.imageAlt,
     type: 'article',
     robots: 'index, follow'
   },
@@ -88,8 +88,8 @@ const seoData: Record<string, SeoEntry> = {
     title: 'Gouvernance de programmes et pilotage de projets',
     description: 'Pilotage de projets complexes, gestion de portefeuilles, coordination multi-acteurs et suivi-évaluation d’impact pour institutions publiques et privées en RDC.',
     keywords: 'gouvernance de programmes RDC, pilotage projets Kinshasa, gestion de portefeuille, suivi évaluation, coordination projets, MboMa & Co.',
-    image: '/og-image.png',
-    imageAlt: 'Gouvernance de programmes en RDC',
+    image: defaultSeo.image,
+    imageAlt: defaultSeo.imageAlt,
     type: 'article',
     robots: 'index, follow'
   },
@@ -97,8 +97,8 @@ const seoData: Record<string, SeoEntry> = {
     title: 'Ingénierie du développement',
     description: 'Ingénierie du développement, conception de politiques publiques, accompagnement des réformes et transfert technologique en République démocratique du Congo.',
     keywords: 'ingénierie développement RDC, conseil politiques publiques Kinshasa, accompagnement réforme, transfert technologique RDC, MboMa & Co.',
-    image: '/og-image.png',
-    imageAlt: 'Ingénierie du développement en RDC',
+    image: defaultSeo.image,
+    imageAlt: defaultSeo.imageAlt,
     type: 'article',
     robots: 'index, follow'
   },
@@ -106,8 +106,8 @@ const seoData: Record<string, SeoEntry> = {
     title: 'Traitement et valorisation des données',
     description: 'Collecte, nettoyage, analyse, visualisation, machine learning, monétisation et valorisation stratégique des données en RDC.',
     keywords: 'traitement données RDC, analyse données Kinshasa, business intelligence RDC, machine learning Kinshasa, valorisation données, MboMa & Co.',
-    image: '/og-image.png',
-    imageAlt: 'Expertise données en RDC',
+    image: defaultSeo.image,
+    imageAlt: defaultSeo.imageAlt,
     type: 'article',
     robots: 'index, follow'
   },
@@ -115,8 +115,8 @@ const seoData: Record<string, SeoEntry> = {
     title: 'Tokenisation et blockchain',
     description: 'Services de tokenisation, smart contracts, numérisation d’actifs et écosystèmes blockchain pour entreprises et institutions en RDC.',
     keywords: 'blockchain RDC, tokenisation Kinshasa, smart contracts RDC, numérisation actifs, blockchain Afrique centrale, MboMa & Co.',
-    image: '/og-image.png',
-    imageAlt: 'Tokenisation et blockchain en RDC',
+    image: defaultSeo.image,
+    imageAlt: defaultSeo.imageAlt,
     type: 'article',
     robots: 'index, follow'
   },
@@ -124,8 +124,8 @@ const seoData: Record<string, SeoEntry> = {
     title: 'Architecture',
     description: 'L\'architecture organisationnelle de MboMa & Co. : une structure agile et innovante au service de l\'excellence africaine.',
     keywords: 'architecture, organisation, structure, MboMa, Afrique',
-    image: '/og-image.png',
-    imageAlt: 'Page Architecture - MboMa & Co.',
+    image: defaultSeo.image,
+    imageAlt: defaultSeo.imageAlt,
     type: 'website',
     robots: 'index, follow'
   },
@@ -133,8 +133,8 @@ const seoData: Record<string, SeoEntry> = {
     title: 'Rapports Annuels',
     description: 'Consultez nos rapports annuels et découvrez l\'impact de MboMa & Co. sur le développement et l\'innovation en Afrique.',
     keywords: 'rapports annuels, impact, developpement, Afrique, MboMa, resultats',
-    image: '/og-image.png',
-    imageAlt: 'Rapports annuels - MboMa & Co.',
+    image: defaultSeo.image,
+    imageAlt: defaultSeo.imageAlt,
     type: 'website',
     robots: 'index, follow'
   },
@@ -142,8 +142,8 @@ const seoData: Record<string, SeoEntry> = {
     title: 'Réservation d\'Audit Gratuit',
     description: 'Réservez votre audit gratuit avec MboMa & Co. Audit de conformité RGPD, sécurité numérique et infrastructure cloud pour votre entreprise.',
     keywords: 'audit gratuit, RGPD, securite numerique, cloud, conformite, MboMa',
-    image: '/og-image.png',
-    imageAlt: 'Reservation d audit - MboMa & Co.',
+    image: defaultSeo.image,
+    imageAlt: defaultSeo.imageAlt,
     type: 'website',
     robots: 'index, follow'
   },
@@ -181,8 +181,8 @@ const seoData: Record<string, SeoEntry> = {
     title: 'Vérification d\'Inscription',
     description: 'Vérifiez votre inscription à la masterclass MboMa & Co. avec votre numéro de référence.',
     keywords: 'verification, inscription, masterclass, MboMa',
-    image: '/og-image.png',
-    imageAlt: 'Verification inscription masterclass',
+    image: defaultSeo.image,
+    imageAlt: defaultSeo.imageAlt,
     type: 'website',
     robots: 'noindex, nofollow'
   }
@@ -232,6 +232,9 @@ const DynamicSEO = () => {
   const canonicalUrl = `https://www.mboma.org${canonicalPath}`;
   const imageUrl = currentSEO.image.startsWith('http') ? currentSEO.image : `https://www.mboma.org${currentSEO.image}`;
 
+  const [imageWidth, imageHeight] = currentSEO.image === '/masterclass-og.jpeg'
+    ? [1810, 2560] : currentSEO.image === '/moni-offer-og.png' ? [2938, 2463] : [1200, 630];
+
   return (
     <Helmet>
       <title>{fullTitle}</title>
@@ -246,8 +249,8 @@ const DynamicSEO = () => {
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={currentSEO.description} />
       <meta property="og:image" content={imageUrl} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
+      <meta property="og:image:width" content={String(imageWidth)} />
+      <meta property="og:image:height" content={String(imageHeight)} />
       <meta property="og:image:alt" content={currentSEO.imageAlt} />
       <meta property="og:site_name" content="MboMa & Co." />
       <meta property="og:locale" content="fr_FR" />
