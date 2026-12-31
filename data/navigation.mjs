@@ -51,6 +51,10 @@ export const quickNavigation = [
         "label": "Rapports et publications"
       },
       {
+        "path": "/rapports/rapport-annuel-2026",
+        "label": "Rapport annuel 2026"
+      },
+      {
         "path": "/rapports/rapport-annuel-2025",
         "label": "Rapport annuel 2025"
       },

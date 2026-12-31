@@ -22,7 +22,8 @@ for(const [p,label] of [
   ['/expertises/donnees','Choisir entre audit, tableau de bord et data science'],
   ['/audit-informatique-kinshasa','Audit informatique à Kinshasa'],
   ['/technology-partnership-program','Programme partenaires'],
-  ['/rapports/rapport-annuel-2025','Rapport annuel 2025']
+  ['/rapports/rapport-annuel-2025','Rapport annuel 2025'],
+  ['/rapports/rapport-annuel-2026','Rapport annuel 2026']
 ]) assert.ok((await htmlFor(p)).includes(label),p);
 for (const p of ['/expertises/transformation-numerique','/expertises/donnees','/rapports/rapport-annuel-2025','/technology-partnership-program'])
   assert.ok(indexHtml.includes('href="'+p+'"'),p);
@@ -33,6 +34,9 @@ assert.ok((await htmlFor('/404')).includes('noindex'));
 assert.ok((await htmlFor('/verification')).includes('noindex'));
 assert.ok((await htmlFor('/rapports/rapport-annuel-2025')).includes('/rapport-annuel-2025-fr.pdf'));
 assert.ok((await htmlFor('/rapports')).includes('href="/rapports/rapport-annuel-2025"'));
+assert.ok((await htmlFor('/rapports/rapport-annuel-2026')).includes('/annual-report-2026-en.pdf'));
+assert.ok((await htmlFor('/rapports')).includes('href="/rapports/rapport-annuel-2026"'));
+assert.ok(indexHtml.includes('href="/rapports/rapport-annuel-2026"'));
 const vercel=JSON.parse(await readFile('vercel.json','utf8'));
 assert.equal(vercel.cleanUrls,true);
 assert.deepEqual(vercel.rewrites,[{source:'/verify/:type/:id',destination:'/verification'}]);
@@ -62,11 +66,11 @@ for(const [slug,sections] of Object.entries(expertiseDepth)){
 assert.ok(indexHtml.includes('href="/domaines"'));
 console.log('Vérifié : les 28 fiches sont reliées au catalogue et au sitemap ; les 6 expertises ont un contenu distinct.');
 
-assert.equal(new Set(publicPaths).size,47);
+assert.equal(new Set(publicPaths).size,48);
 assert.equal(/<header[^>]*>/.test(indexHtml),true);
 assert.ok(indexHtml.includes('aria-controls="menu-navigation"'));
 assert.ok(indexHtml.includes('id="contenu-principal"'));
 const footer = indexHtml.match(/<footer[\s\S]*?<\/footer>/)?.[0];
 assert.ok(footer?.includes('Liens utiles et accès rapides'));
 for (const path of publicPaths) assert.ok(footer.includes('href="'+path+'"'),path);
-console.log('Vérifié : les 47 URL publiques sont accessibles depuis les liens du pied de page.');
+console.log('Vérifié : les 48 URL publiques sont accessibles depuis les liens du pied de page.');

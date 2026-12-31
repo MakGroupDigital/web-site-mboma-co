@@ -14,7 +14,7 @@ import VerificationPage from './pages/VerificationPage';
 import MoniOfferPage from './pages/MoniOfferPage';
 import PartnerProgramPage from './pages/PartnerProgramPage';
 import ITAuditPage from './pages/ITAuditPage';
-import AnnualReportPage from './pages/AnnualReportPage';
+import AnnualReportPage, { AnnualReport2026Page } from './pages/AnnualReportPage';
 import { isKnownExpertise } from './site-paths.mjs';
 import { DomainsPage, ServiceDetailPage } from './pages/KnowledgePages';
 import { servicePages } from './data/services-content.mjs';
@@ -28,6 +28,7 @@ export const routes: RouteObject[] = [
   ...servicePages.map((page: {slug:string}) => ({path:'/'+page.slug, element:<ServiceDetailPage slug={page.slug}/> })),
   { path: '/technology-partnership-program', element: <PartnerProgramPage /> },
   { path: '/audit-informatique-kinshasa', element: <ITAuditPage /> },
+  { path: '/rapports/rapport-annuel-2026', element: <AnnualReport2026Page /> },
   { path: '/rapports/rapport-annuel-2025', element: <AnnualReportPage /> },
   {
     path: '/',

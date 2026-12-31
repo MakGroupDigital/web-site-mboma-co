@@ -429,7 +429,7 @@ const HeroSection: React.FC = () => {
               viewport={{ once: true }}
               className="font-sans text-3xl lg:text-4xl text-institutional-grey mb-8"
             >
-              Lire notre dernier rapport de l'année <span className="text-institutional-green font-bold">2025</span>
+              Lire notre dernier rapport de l'année <span className="text-institutional-green font-bold">2026</span>
             </motion.h2>
             <motion.p 
               initial={false}
@@ -438,13 +438,13 @@ const HeroSection: React.FC = () => {
               transition={{ delay: 0.1 }}
               className="text-institutional-grey/70 font-serif text-lg max-w-3xl mx-auto mb-12 leading-relaxed"
             >
-              Découvrez nos réalisations majeures, nos projets structurants et notre vision pour l'émergence d'une Afrique technologiquement souveraine.
+              Découvrez nos missions de transformation digitale, nos solutions et nos priorités pour 2027. Disponible en français et en anglais.
             </motion.p>
-            <Link to="/rapports/rapport-annuel-2025"
+            <Link to="/rapports/rapport-annuel-2026"
               className="bg-institutional-green text-white px-12 py-4 font-sans uppercase tracking-[0.2em] text-sm font-bold hover:bg-institutional-green/90 transition-all shadow-xl shadow-institutional-green/20 group"
             >
               <span className="flex items-center gap-3">
-                Consulter le Rapport 2025
+                Consulter le Rapport 2026
                 <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>

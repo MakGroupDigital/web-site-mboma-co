@@ -245,6 +245,30 @@ export const INTERVENTION_DOMAINS = [
 
 export const ANNUAL_REPORTS = [
   {
+    year: "2026",
+    title: "Rapport Annuel 2026",
+    titleEn: "Annual Report 2026",
+    subtitle: "Transformation digitale & innovation technologique",
+    subtitleEn: "Digital transformation & technological innovation",
+    description: "Notre rapport annuel 2026 présente nos missions de transformation digitale, nos solutions Vokanta, MboMa Sekiriko, FaceID, Clara.ai et Contexxe, nos territoires d'intervention et nos priorités pour 2027.",
+    descriptionEn: "Our 2026 annual report presents our digital transformation work, our Vokanta, MboMa Sekiriko, FaceID, Clara.ai and Contexxe solutions, our areas of operation and our priorities for 2027.",
+    pages: 7,
+    language: "Français",
+    languageEn: "English",
+    filePathFr: "/rapport-annuel-2026-fr.pdf",
+    filePathEn: "/annual-report-2026-en.pdf",
+    highlights: [
+      "5 solutions MboMa & Co. commercialisées",
+      "2 solutions en phase expérimentale",
+      "Interventions en RDC, au Kenya, en Côte d'Ivoire, aux Émirats arabes unis et en Chine"
+    ],
+    highlightsEn: [
+      "5 MboMa & Co. solutions on the market",
+      "2 solutions in experimental phase",
+      "Work in the DRC, Kenya, Côte d'Ivoire, the UAE and China"
+    ]
+  },
+  {
     year: "2025",
     title: "Rapport Annuel 2025",
     titleEn: "Annual Report 2025",

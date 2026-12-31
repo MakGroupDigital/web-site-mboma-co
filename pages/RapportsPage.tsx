@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { annualReport2025 } from './AnnualReportPage';
+import { annualReport2025, annualReport2026 } from './AnnualReportPage';
 import { ANNUAL_REPORTS } from '../constants';
 import { openPdfWithFallback, downloadPdf } from '../services/pdfService';
 
@@ -33,14 +33,19 @@ const RapportsPage: React.FC = () => (
                       Rapport Annuel • {report.year}
                     </span>
                     <h4 className="font-sans text-3xl font-bold text-institutional-grey mb-4">
-                      {report.year === '2025' ? annualReport2025.title : report.subtitle}
+                      {report.year === '2025' ? annualReport2025.title : report.year === '2026' ? annualReport2026.title : report.subtitle}
                     </h4>
                     <p className="text-institutional-grey/70 font-serif text-lg leading-relaxed mb-8">
-                      {report.year === '2025' ? annualReport2025.summary : report.description}
+                      {report.year === '2025' ? annualReport2025.summary : report.year === '2026' ? annualReport2026.summary : report.description}
                     </p>
                     {report.year === '2025' && (
                       <Link to={annualReport2025.path} className="font-bold text-institutional-green underline underline-offset-4">
                         Lire la synthèse et consulter les sources du rapport 2025
+                      </Link>
+                    )}
+                    {report.year === '2026' && (
+                      <Link to={annualReport2026.path} className="font-bold text-institutional-green underline underline-offset-4">
+                        Lire la synthèse du rapport 2026
                       </Link>
                     )}
                   </div>
@@ -142,11 +147,11 @@ const RapportsPage: React.FC = () => (
                           if (navigator.share) {
                             navigator.share({
                               title: report.title,
-                              text: report.year === '2025' ? annualReport2025.summary : report.description,
-                              url: report.year === '2025' ? new URL(annualReport2025.path, window.location.origin).href : window.location.href
+                              text: report.year === '2025' ? annualReport2025.summary : report.year === '2026' ? annualReport2026.summary : report.description,
+                              url: report.year === '2025' ? new URL(annualReport2025.path, window.location.origin).href : report.year === '2026' ? new URL(annualReport2026.path, window.location.origin).href : window.location.href
                             });
                           } else {
-                            navigator.clipboard.writeText(report.year === '2025' ? new URL(annualReport2025.path, window.location.origin).href : window.location.href);
+                            navigator.clipboard.writeText(report.year === '2025' ? new URL(annualReport2025.path, window.location.origin).href : report.year === '2026' ? new URL(annualReport2026.path, window.location.origin).href : window.location.href);
                             alert('Lien copié dans le presse-papiers');
                           }
                         }}
@@ -160,7 +165,7 @@ const RapportsPage: React.FC = () => (
                       <button 
                         onClick={() => {
                           const emailSubject = encodeURIComponent(`Rapport MboMa & Co. ${report.year}`);
-                          const emailBody = encodeURIComponent(`Découvrez le rapport annuel ${report.year} de MboMa & Co. : ${report.year === '2025' ? annualReport2025.title : report.subtitle}\n\n${report.year === '2025' ? new URL(annualReport2025.path, window.location.origin).href : window.location.href}`);
+                          const emailBody = encodeURIComponent(`Découvrez le rapport annuel ${report.year} de MboMa & Co. : ${report.year === '2025' ? annualReport2025.title : report.year === '2026' ? annualReport2026.title : report.subtitle}\n\n${report.year === '2025' ? new URL(annualReport2025.path, window.location.origin).href : window.location.href}`);
                           window.open(`mailto:?subject=${emailSubject}&body=${emailBody}`);
                         }}
                         className="flex-1 bg-white/10 text-white px-4 py-2 text-xs uppercase tracking-widest font-bold hover:bg-white/20 transition-all flex items-center justify-center gap-2"

@@ -173,6 +173,11 @@ const seoData: Record<string, SeoEntry> = {
     ...defaultSeo, title: 'Programme partenaires',
     description: 'Découvrez comment recommander les solutions de MboMa & Co. ou proposer une collaboration technologique en tant qu’entreprise.'
   },
+  '/rapports/rapport-annuel-2026': {
+    ...defaultSeo, title: 'Rapport annuel 2026', type: 'article',
+    keywords: 'rapport annuel 2026, MboMa & Co., transformation digitale RDC, innovation technologique Kinshasa, Vokanta, MboMa Sekiriko, FaceID, Clara.ai, Contexxe, Minzoto Labs, annual report 2026',
+    description: 'Rapport annuel 2026 de MboMa & Co. : transformation digitale, solutions Vokanta, MboMa Sekiriko, FaceID, Clara.ai et Contexxe, territoires et priorités 2027. PDF en français et en anglais.'
+  },
   '/rapports/rapport-annuel-2025': {
     ...defaultSeo, title: 'Rapport annuel 2025', type: 'article',
     description: 'Consultez la synthèse, les indicateurs et le PDF du rapport annuel 2025 de MboMa & Co. : innovation, gouvernance et souveraineté.'
